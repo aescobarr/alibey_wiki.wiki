@@ -46,5 +46,15 @@ La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. 
 1. <b>Topònims:</b> gestió de les dades de georeferenciació retrospectiva de topònims.
 1. <b>Recursos cartogràfics:</b> llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.
 1. <b>Tesaures:</b> gestió dels vocabularis controlats presents a l’aplicació.
+1. <b>Utilitats:</b> conjunt d'enllaços externs a eines relacionades amb georeferenciació, a més d'algunes utilitats integrades:
+    1. <b>Cerca topònim:</b> utilitat de cerca de topònims per nom.
+    1. <b>Calcula centroides:</b> calculador de centroides de georeferenciació.
+    1. <b>Importació de topònims:</b> importador de topònims a partir de fitxers *.csv.
+    1. <b>Importació de topònims en format Darwin Core:</b> importador de topònims a partir de fitxers *.csv que segueixen el format [Darwin Core](https://dwc.tdwg.org/).
+    1. <b>Gràfiques:</b> un llistat de visualitzacions de les dades d'Ali-Bey.
+1. <b>Ajut:</b> Document en format pdf de la darrera versió de l'ajuda.
+1. <b>Sobre:</b> Informació sobre l'aplicació (versió actual, llista de funcionalitats noves a la darrera versió, etc)
+1. <b>Iniciar sessió:</b> Obre la finestra de autenticació d'usuari
+1. <b>Idioma:</b> Selector d'idioma
 
 
