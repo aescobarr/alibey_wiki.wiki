@@ -1,5 +1,6 @@
 
 1. <a href="#what">Què és Ali-Bey?</a>
+1. <a href="#general">Per què Ali-Bey?</a>
 1. <a href="#general">Conceptes generals</a>
     1. <a href="#tecnologia">Tecnologia</a>
     1. <a href="#estructura">Interfície i estructura de l'aplicació</a>
@@ -20,6 +21,12 @@ Desar la traça d’aquestes estimacions de georeferenciació permet:
 * eventualment permet revisar la qualitat de la pròpia georeferenciació.
 
 La georeferenciació de col·leccions és un projecte capital a Ali-Bey.
+
+<a name="why" />
+
+## Per què Ali-Bey?
+
+Ali-Bey és l'àlies àrab de [Domènec Badia i Leblich](https://ca.wikipedia.org/wiki/Dom%C3%A8nec_Badia_i_Leblich). L'aplicatiu rep aquest nom en honor d'aquest aventurer d'origen català, veritable home del renaixement i, entre moltes altres coses, cartògraf.
 
 <a name="general" />
 
