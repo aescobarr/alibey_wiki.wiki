@@ -1,6 +1,8 @@
 
 1. <a href="#what">Què és AliBey?</a>
 1. <a href="#general">Conceptes generals</a>
+    1. <a href="#tecnologia">Tecnologia</a>
+    1. <a href="#estructura">Interfície i estructura de l'aplicació</a>
 1. <a href="#recursos">Recursos de georeferenciació</a>
 1. <a href="#toponims">Topònims</a>
 1. <a href="#utilitats">Utilitats</a>
@@ -21,6 +23,25 @@ AliBey és el nom que rep l'aplicatiu desenvolupat des del [CREAF](https://www.c
 
 ## Conceptes generals
 
+<a name="tecnologia" />
+
 ### Tecnologia
 
-AliBey és una aplicació [Django](https://www.djangoproject.com/). Fa servir com a base de dades per magatzemar tota la informació [PostgreSQL](https://www.postgresql.org/) i fa servir com a servei de suport una instància de [GeoServer](https://geoserver.org/) que es fa servir per mostrar la cartografia dels topònims en forma de serveis WMS (Web Map Service).
+AliBey és una aplicació web desenvolupada amb [Django](https://www.djangoproject.com/). Fa servir com a base de dades per magatzemar tota la informació [PostgreSQL](https://www.postgresql.org/) i fa servir com a servei de suport una instància de [GeoServer](https://geoserver.org/) que es fa servir per mostrar la cartografia dels topònims en forma de serveis WMS (Web Map Service).
+
+Els components de mapes de l'aplicatiu estan desenvolupats amb [Leaflet.js](https://leafletjs.com/). 
+
+El codi d'AliBey és de llicència oberta, i es pot consultar al seu corresponent repositori de GitHub, juntament amb les indicacions per executar el programari.
+
+<a name="estructura" />
+
+### Interfície i estructura de l'aplicació
+
+La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. El menú de navegació es troba a la part superior de totes les pàgines, i té la estructura següent:
+
+1. Inici: pàgina d'inici de l'eina. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
+1. Topònims: gestió de les dades de georeferenciació retrospectiva de topònims.
+1. Recursos cartogràfics: llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.
+1. Tesaures: gestió dels vocabularis controlats presents a l’aplicació.
+
+
