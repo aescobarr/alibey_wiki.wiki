@@ -51,22 +51,22 @@ El codi d'Ali-Bey té una llicència [GNU General Public License v3.0](https://w
 
 ### Interfície i estructura de l'aplicació
 
-Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'hi pot accedir previ registre amb nom d'usuari i clau de pas. A la llista de més avall es mostren en <span style="color:green">verd</span> les seccions públiques, en <span style="color:red">vermell</span> les privades.
+Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'hi pot accedir previ registre amb nom d'usuari i clau de pas. A la llista de més avall es mostren en <code style="color:green">verd</code> les seccions públiques, en <code style="color:red">vermell</code> les privades.
 
 La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. El menú de navegació es troba a la part superior de totes les pàgines, i té la estructura següent:
-1. <span style="color:green"><b>Inici:</b></span> pàgina d'inici de l'eina. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
-1. <span style="color:red"><b>Topònims:</b></span> gestió de les dades de georeferenciació retrospectiva de topònims.
-1. <span style="color:red"><b>Recursos cartogràfics:</b></span> llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.
-1. <span style="color:red"><b>Tesaures:</b></span> gestió dels vocabularis controlats presents a l’aplicació.
+1. <code style="color:green"><b>Inici:</b></code> pàgina d'inici de l'eina. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
+1. <code style="color:red"><b>Topònims:</b></code> gestió de les dades de georeferenciació retrospectiva de topònims.
+1. <code style="color:red"><b>Recursos cartogràfics:</b></code> llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.
+1. <code style="color:red"><b>Tesaures:</b></code> gestió dels vocabularis controlats presents a l’aplicació.
 1. <b>Utilitats:</b> conjunt d'enllaços externs a eines relacionades amb georeferenciació, a més d'algunes utilitats integrades:
-    1. <span style="color:green"><b>Cerca topònim:</b></span> utilitat de cerca de topònims per nom.
-    1. <span style="color:red"><b>Calcula centroides:</b></span> calculador de centroides de georeferenciació.
-    1. <span style="color:red"><b>Importació de topònims:</b></span> importador de topònims a partir de fitxers *.csv.
-    1. <span style="color:red"><b>Importació de topònims en format Darwin Core:</b></span> importador de topònims a partir de fitxers *.csv que segueixen el format [Darwin Core](https://dwc.tdwg.org/).
-    1. <span style="color:red"><b>Gràfiques:</b></span> un llistat de visualitzacions de les dades d'Ali-Bey.
-1. <span style="color:red"><b>Ajut:</b></span> Document en format pdf de la darrera versió de l'ajuda.
-1. <span style="color:green"><b>Sobre:</b></span> Informació sobre l'aplicació (versió actual, llista de funcionalitats noves a la darrera versió, etc)
-1. <span style="color:green"><b>Iniciar sessió:</b></span> Obre la finestra de autenticació d'usuari
-1. <span style="color:green"><b>Idioma:</b></span> Selector d'idioma
+    1. <code style="color:green"><b>Cerca topònim:</b></code> utilitat de cerca de topònims per nom.
+    1. <code style="color:red"><b>Calcula centroides:</b></code> calculador de centroides de georeferenciació.
+    1. <code style="color:red"><b>Importació de topònims:</b></code> importador de topònims a partir de fitxers *.csv.
+    1. <code style="color:red"><b>Importació de topònims en format Darwin Core:</b></code> importador de topònims a partir de fitxers *.csv que segueixen el format [Darwin Core](https://dwc.tdwg.org/).
+    1. <code style="color:red"><b>Gràfiques:</b></code> un llistat de visualitzacions de les dades d'Ali-Bey.
+1. <code style="color:red"><b>Ajut:</b></code> Document en format pdf de la darrera versió de l'ajuda.
+1. <code style="color:green"><b>Sobre:</b></code> Informació sobre l'aplicació (versió actual, llista de funcionalitats noves a la darrera versió, etc)
+1. <code style="color:green"><b>Iniciar sessió:</b></code> Obre la finestra de autenticació d'usuari
+1. <code style="color:green"><b>Idioma:</b></code> Selector d'idioma
 
 
