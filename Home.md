@@ -1,4 +1,6 @@
-[[images/382px-Ali-bey.jpg]]
+| ![](images/382px-Ali-bey.jpg) | 
+|:--:| 
+| *Gravat de Domenec Badia, conegut com Ali bei el Abassí (Domingo Badía y Leblich) [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ali-bey.jpg?uselang=ca)* |
 
 1. <a href="#what">Què és Ali-Bey?</a>
 1. <a href="#general">Per què Ali-Bey?</a>
