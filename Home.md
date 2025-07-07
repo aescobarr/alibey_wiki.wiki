@@ -1,3 +1,4 @@
+[[images/382px-Ali-bey.jpg]]
 
 1. <a href="#what">Què és Ali-Bey?</a>
 1. <a href="#general">Per què Ali-Bey?</a>
