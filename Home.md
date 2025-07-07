@@ -12,7 +12,7 @@
 
 ## Què és Ali-Bey?
 
-Ali-Bey és el nom que rep l'aplicatiu desenvolupat des del [CREAF](https://www.creaf.cat) per al [Museu de Ciències Naturals de Barcelona](https://museuciencies.cat/). Aquest aplicatiu és un [nomenclàtor](https://ca.wikipedia.org/wiki/Nomencl%C3%A0tor): un catàleg de topònims que inclou dades sobre la ubicació, geometria associada i revisions de ubicacions geogràfiques.
+Ali-Bey és el nom que rep l'aplicatiu desenvolupat des del [CREAF](https://www.creaf.cat) per al [Museu de Ciències Naturals de Barcelona](https://museuciencies.cat/). Aquest aplicatiu és un [nomenclàtor](https://ca.wikipedia.org/wiki/Nomencl%C3%A0tor): un catàleg de topònims que inclou dades sobre la ubicació, geometria associada i revisions d'ubicacions geogràfiques.
 
 La cartografia està present en gairebé tots els àmbits d’activitat del [Museu de Ciències Naturals de Barcelona](https://museuciencies.cat/): col·leccions, recerca, publicacions, exposicions, etc. Ali-Bey es va crear per donar suport a les necessitats d’indexar i reconèixer recursos cartogràfics útils inicialment pels projectes del Museu de Ciències Naturals de Barcelona. Avui dia ja és una eina compartida per altres institucions.
 
@@ -39,7 +39,7 @@ Ali-Bey és l'àlies àrab de [Domènec Badia i Leblich](https://ca.wikipedia.or
 
 ### Tecnologia
 
-Ali-Bey és una aplicació web desenvolupada amb [Django](https://www.djangoproject.com/). Fa servir com a base de dades per magatzemar tota la informació [PostgreSQL](https://www.postgresql.org/) i fa servir com a servei de suport una instància de [GeoServer](https://geoserver.org/) que es fa servir per mostrar la cartografia dels topònims en forma de serveis WMS (Web Map Service).
+Ali-Bey és una aplicació web desenvolupada amb [Django](https://www.djangoproject.com/). Fa servir com a base de dades per magatzemar tota la informació [PostgreSQL](https://www.postgresql.org/) i fa servir com a servei de suport una instància de [GeoServer](https://geoserver.org/) que es fa servir per mostrar la cartografia dels topònims en forma de serveis [WMS](https://ca.wikipedia.org/wiki/Web_Map_Service) (Web Map Service).
 
 L'aplicatiu disposa d'una API desenvolupada en [Node.js](https://nodejs.org/en) amb el framework [Express.js](https://expressjs.com/) que exposa dades de l'aplicatiu en format [JSON](https://ca.wikipedia.org/wiki/JSON) que es poden usar en aplicacions externes.
 
@@ -51,20 +51,22 @@ El codi d'Ali-Bey té una llicència [GNU General Public License v3.0](https://w
 
 ### Interfície i estructura de l'aplicació
 
+Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'hi pot accedir previ registre amb nom d'usuari i clau de pas. A la llista de més avall es mostren en <span style="color:green">verd</span> les seccions públiques, en <span style="color:red">vermell</span> les privades.
+
 La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. El menú de navegació es troba a la part superior de totes les pàgines, i té la estructura següent:
-1. <b>Inici:</b> pàgina d'inici de l'eina. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
-1. <b>Topònims:</b> gestió de les dades de georeferenciació retrospectiva de topònims.
-1. <b>Recursos cartogràfics:</b> llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.
-1. <b>Tesaures:</b> gestió dels vocabularis controlats presents a l’aplicació.
+1. <span style="color:green"><b>Inici:</b></span> pàgina d'inici de l'eina. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
+1. <span style="color:red"><b>Topònims:</b></span> gestió de les dades de georeferenciació retrospectiva de topònims.
+1. <span style="color:red"><b>Recursos cartogràfics:</b></span> llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.
+1. <span style="color:red"><b>Tesaures:</b></span> gestió dels vocabularis controlats presents a l’aplicació.
 1. <b>Utilitats:</b> conjunt d'enllaços externs a eines relacionades amb georeferenciació, a més d'algunes utilitats integrades:
-    1. <b>Cerca topònim:</b> utilitat de cerca de topònims per nom.
-    1. <b>Calcula centroides:</b> calculador de centroides de georeferenciació.
-    1. <b>Importació de topònims:</b> importador de topònims a partir de fitxers *.csv.
-    1. <b>Importació de topònims en format Darwin Core:</b> importador de topònims a partir de fitxers *.csv que segueixen el format [Darwin Core](https://dwc.tdwg.org/).
-    1. <b>Gràfiques:</b> un llistat de visualitzacions de les dades d'Ali-Bey.
-1. <b>Ajut:</b> Document en format pdf de la darrera versió de l'ajuda.
-1. <b>Sobre:</b> Informació sobre l'aplicació (versió actual, llista de funcionalitats noves a la darrera versió, etc)
-1. <b>Iniciar sessió:</b> Obre la finestra de autenticació d'usuari
-1. <b>Idioma:</b> Selector d'idioma
+    1. <span style="color:green"><b>Cerca topònim:</b></span> utilitat de cerca de topònims per nom.
+    1. <span style="color:red"><b>Calcula centroides:</b></span> calculador de centroides de georeferenciació.
+    1. <span style="color:red"><b>Importació de topònims:</b></span> importador de topònims a partir de fitxers *.csv.
+    1. <span style="color:red"><b>Importació de topònims en format Darwin Core:</b></span> importador de topònims a partir de fitxers *.csv que segueixen el format [Darwin Core](https://dwc.tdwg.org/).
+    1. <span style="color:red"><b>Gràfiques:</b></span> un llistat de visualitzacions de les dades d'Ali-Bey.
+1. <span style="color:red"><b>Ajut:</b></span> Document en format pdf de la darrera versió de l'ajuda.
+1. <span style="color:green"><b>Sobre:</b></span> Informació sobre l'aplicació (versió actual, llista de funcionalitats noves a la darrera versió, etc)
+1. <span style="color:green"><b>Iniciar sessió:</b></span> Obre la finestra de autenticació d'usuari
+1. <span style="color:green"><b>Idioma:</b></span> Selector d'idioma
 
 
