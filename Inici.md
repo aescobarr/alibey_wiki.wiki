@@ -11,3 +11,8 @@
 1. <a href="#perfil">Gestió del perfil de l'usuari</a>
 1. <a href="#usuaris">Gestió d'usuaris</a>
 
+<a name="what" />
+
+## Què és AliBey?
+
+AliBey és el nom que rep l'aplicatiu desenvolupat des del [CREAF](https://www.creaf.cat) per al [Museu de Ciències Naturals de Barcelona](https://museuciencies.cat/). Aquest aplicatiu és un [nomenclàtor](https://ca.wikipedia.org/wiki/Nomencl%C3%A0tor): un catàleg de topònims que inclou dades sobre la ubicació, geometria associada i revisions de ubicacions geogràfiques.
