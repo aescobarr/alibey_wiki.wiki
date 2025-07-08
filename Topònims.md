@@ -84,7 +84,10 @@ El filtre de topònims permet crear filtres sobre el llistat de topònims mitjan
 >[!NOTE] 
 >Els filtres aplicats es manifesten tant a la vista tabular, com al mapa. El mapa només mostrarà la geometria associada a les darreres versions dels >topònims que >compleixen les condicions de filtre.
 
-Quan es clica el botó "Afegir condició", s'afegeix una condició en blanc a la llista de condicions. Per eliminar una condició, simplement fem clic al botó "Esborrar" de la llista de condicions.
+- Quan es clica el botó ![](images/ca/add_condition_site_filter_ca.png), s'afegeix una condició en blanc a la llista de condicions. 
+- Per eliminar una condició, simplement fem clic al botó ![](images/ca/delete_condition_site_filter_ca.png) de la llista de condicions. 
+- Quan tenim un filtre construit, fem ![](images/ca/apply_filter_site_ca.png) per aplicar-lo. 
+- Per elminar el filtre, cliquem a ![](images/ca/clear_filter_site_ca.png).
 
 | ![](images/ca/filtre_sites.png) | 
 |:--:| 
@@ -112,3 +115,17 @@ La llista de condicions (i valors de les mateixes) per les quals podem aplicar u
 1. <b>Filtre geogràfic:</b> Ens permet delimitar sobre el mapa un àrea, i ens tornarà els topònims inclosos en aquesta àrea.
 1. <b>Inclosos a:</b> Ens permet fer una selecció jeràrquica. Per exemple, si triem "Europa", ens retornarà tots els topònims dins d'Europa.
 
+#### 3.4 Filtres geogràfics
+
+Si es tria una condició de Filtre geogràfic, el filtre inspecciona el mapa per trobar la geometria definida per l'usuari i aplicar el filtre. Hi ha dues maneres possibles d'aplicar aquest filtre:
+
+- Digitalitzar manualment una geometria sobre el mapa usant les eines d'edició.
+- Importar un shapefile usant el botó ![](images/ca/import_shapefile_site_ca.png) al peu del mapa.
+
+Per digitalitzar manualment sobre el mapa, fem servir els controls que hi ha a la part esquerra del mapa:
+
+- ![](images/map_zoom.png) Controls de zoom. Permeten allunyar i apropar el mapa.
+
+- ![](images/map_edit.png) Controls de dibuix. Habitualment usarem el control de polígon; quan fem clic sobre aquest control, cada clic que fem sobre el mapa colocarà un vèrtex del polígon. Quan tornem a fer clic sobre el primer vèrtex, es tancarà el polígon.
+
+- ![](images/map_delete_edit.png) Controls d'edició/esborrat. Aquests controls ens permeten ajustar geometries ja creades, o eliminar-les. En el cas de l'edició, podem fer clic i arrossegar per moure vèrtexs ja existents, o crear vèrtexs nous clicant sobre els vèrtexs intermitjos. Per eliminar, només cal clicar la icona d'eliminar i fer "Save".
