@@ -3,10 +3,9 @@
 | *Gravat de Domenec Badia, conegut com Ali bei el Abassí (Domingo Badía y Leblich) [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ali-bey.jpg?uselang=ca)* |
 
 1. <a href="#what">Què és Ali-Bey?</a>
-1. <a href="#general">Per què Ali-Bey?</a>
-1. <a href="#general">Conceptes generals</a>
-    1. <a href="#tecnologia">Tecnologia</a>
-    1. <a href="#estructura">Interfície i estructura de l'aplicació</a>
+1. <a href="#why">Per què Ali-Bey?</a>
+1. <a href="#tecnologia">Tecnologia</a>
+1. <a href="#estructura">Interfície i estructura de l'aplicació</a>
 
 <a name="what" />
 
@@ -31,10 +30,6 @@ La georeferenciació de col·leccions és un projecte capital a Ali-Bey.
 
 Ali-Bey és l'àlies àrab de [Domènec Badia i Leblich](https://ca.wikipedia.org/wiki/Dom%C3%A8nec_Badia_i_Leblich). L'aplicatiu rep aquest nom en honor d'aquest aventurer d'origen català, veritable home del renaixement i, entre moltes altres coses, cartògraf.
 
-<a name="general" />
-
-## Conceptes generals
-
 <a name="tecnologia" />
 
 ### Tecnologia
@@ -51,10 +46,14 @@ El codi d'Ali-Bey té una llicència [GNU General Public License v3.0](https://w
 
 ### Interfície i estructura de l'aplicació
 
-Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'hi pot accedir previ registre amb nom d'usuari i clau de pas. A la llista de més avall es mostra el símbol ✅ a les seccions públiques, i ❌ per les privades.
+Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'hi pot accedir previ registre amb nom d'usuari i clau de pas. A la llista de més avall es mostra el símbol ✅ a les seccions públiques, i ❌ per les privades. Si s'intenta accedir a qualsevol pàgina privada sense estar identificat, l'aplicació mostrarà la finestra d'autenticació abans d'anar a la pàgina.
+
+| ![](images/ca/navbar.png) | 
+|:--:| 
+| *Barra de navegació d'Ali-Bey* |
 
 La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. El menú de navegació es troba a la part superior de totes les pàgines, i té la estructura següent:
-1. ✅ <b>Inici:</b> pàgina d'inici de l'eina. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
+1. ✅ <b>Inici:</b> pàgina d'inici de l'eina. És l'element de menú més a l'esquerra, amb el nom de l'aplicatiu i número de versió actual. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
 1. ❌ <b>Topònims:</b> gestió de les dades de georeferenciació retrospectiva de topònims.
 1. ❌ <b>Recursos cartogràfics:</b> llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.
 1. ❌ <b>Tesaures:</b> gestió dels vocabularis controlats presents a l’aplicació.
@@ -63,7 +62,7 @@ La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. 
     1. ❌ <b>Calcula centroides:</b> calculador de centroides de georeferenciació.
     1. ❌ <b>Importació de topònims:</b> importador de topònims a partir de fitxers *.csv.
     1. ❌ <b>Importació de topònims en format Darwin Core:</b> importador de topònims a partir de fitxers *.csv que segueixen el format [Darwin Core](https://dwc.tdwg.org/).
-    1. ❌ <b>Gràfiques:</b> un llistat de visualitzacions de les dades d'Ali-Bey.
+    1. ❌ <b>Gràfiques:</b> una col·lecció de visualitzacions en forma de gràfiques de les dades d'Ali-Bey.
 1. ❌ <b>Ajut:</b> Document en format pdf de la darrera versió de l'ajuda.
 1. ✅ <b>Sobre:</b> Informació sobre l'aplicació (versió actual, llista de funcionalitats noves a la darrera versió, etc)
 1. ✅ <b>Iniciar sessió:</b> Obre la finestra de autenticació d'usuari
