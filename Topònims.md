@@ -129,3 +129,17 @@ Per digitalitzar manualment sobre el mapa, fem servir els controls que hi ha a l
 - ![](images/map_edit.png) Controls de dibuix. Habitualment usarem el control de polígon; quan fem clic sobre aquest control, cada clic que fem sobre el mapa colocarà un vèrtex del polígon. Quan tornem a fer clic sobre el primer vèrtex, es tancarà el polígon.
 
 - ![](images/map_delete_edit.png) Controls d'edició/esborrat. Aquests controls ens permeten ajustar geometries ja creades, o eliminar-les. En el cas de l'edició, podem fer clic i arrossegar per moure vèrtexs ja existents, o crear vèrtexs nous clicant sobre els vèrtexs intermitjos. Per eliminar, només cal clicar la icona d'eliminar i fer "Save".
+
+### 4. Llistat tabular de topònims
+
+En aquesta taula es mostra el llistat de topònims que compleixen les condicions de filtre actuals, o tots si no hi ha cap filtre aplicat. La taula està paginada, i cada pàgina mostra 25 registres. A sobre la taula tenim una etiqueta que ens informa sobre els topònims que estem mostrant a la taula, i el total de registres.
+
+Els controls de la taula ens permeten realitzar les accions següents:
+
+- ![](images/ca/add_site_ca.png) Ens permet afegir un nou topònim
+- ![](images/search_box.png) Ens permet fer una cerca ràpida sobre els topònims de la taula. 
+- ![](images/ca/table_site_pagination_ca.png) Controls de paginació de la taula. Ens permeten desplaçar-nos pels registres, saltar a pàgines arbitràries o avançar i retrocedir per les pàgines.
+- Els botons al costat de cada registre de topònim ens permeten:
+    - ![](images/edit_button.png) Editar un topònim
+    - ![](images/delete_button.png) Eliminar un topònim
+    - ![](images/seek_button.png) Fer zoom al mapa sobre el topònim seleccionat
