@@ -29,22 +29,86 @@ Accedim a les funcionalitats de topònims a través del menú -> Topònims. Teni
 - <b>Arbre:</b> representació jeràrquica del llistat de topònims. 
 - <b>Llistat de filtres de topònims:</b> l'eina de llistat de topònims disposa d'un filtre que permet desar les configuracions del filtre. Aquest llistat de filtres es pot consultar en aquesta secció.
 
-[!NOTE]
-Cada topònim present a la base de dades conté una referència al topònim que el conté ( per exemple, el municipi d'<i>Abadiño</i> està contingut dins de la província de <i>Bizkaia</i> ), de manera que això permet representar el llistat en forma d'arbre amb els contenidors als nivells superiors i els continguts als nivells inferiors i descendents.
+>[!NOTE]
+>Cada topònim present a la base de dades conté una referència al topònim que el conté ( per exemple, el municipi d'<i>Abadiño</i> està contingut dins de la >província de <i>Bizkaia</i> ), de manera que això permet representar el llistat en forma d'arbre amb els contenidors als nivells superiors i els continguts als >nivells inferiors i descendents.
 
 <a name="llistat" />
 
 ## Llistat de topònims
 
+| ![](images/ca/site_list_screen.png) | 
+|:--:| 
+| *Pantalla principal de la llista de topònims* |
 
+Si fem clic al botó de la part superior dreta ![](images/hamburger.png) es desplegarà la llista tabular de topònims. 
 
+| ![](images/site_list_tabular.png) | 
+|:--:| 
+| *Llistat tabular de topònims* |
 
-1. <a href="#recursos">Recursos de georeferenciació</a>
-1. <a href="#utilitats">Utilitats</a>
-1. <a href="#tesaures">Tesaures</a>
-1. <a href="#grafiques">Gràfiques</a>
-1. <a href="#capes">Capes de georeferenciació</a>
-1. <a href="#ajut">Ajuda</a>
-1. <a href="#perfil">Gestió del perfil de l'usuari</a>
-1. <a href="#usuaris">Gestió d'usuaris</a>
+El llistat tabular conté 4 subseccions, que es detallen a continuació:
+
+1. Exportació del llistat
+1. Filtre d'organització
+1. Filtre de topònims
+1. Llistat
+
+### 1. Exportació del llistat
+
+Aquest llistat d'icones permet fer una exportació de la vista actual de la taula, amb els filtres aplicats, a una varietat de formats:
+
+1. ![](images/page_shp.png) Shapefile
+1. ![](images/kml.png) KML (Google Maps)
+1. ![](images/xls16x16.png) Excel
+1. ![](images/csv_text.png) CSV
+1. ![](images/pdf16x16.png) PDF
+1. ![](images/gbif-dot-org-green-logo.png) Darwin Core (CSV)
+
+>[!NOTE]
+>Cal tenir present que la importació es farà a partir dels topònims actualment filtrats. Si no hi ha cap filtre aplicat, la exportació pot portar una estona!
+
+### 2. Filtre d'organització
+
+Les fitxes de topònims queden assignades a organitzacions. En crear un usuari, es demana l’organització a la qual pertany. Les organitzacions es poden donar d'alta
+com un tesaurus més de l'aplicació. En conseqüència cada usuari pot gestionar els topònims en què hagi creat una versió. Quan un topònim es dona d'alta, queda assignat a l’organització a la qual pertany l'usuari que va entrar la darrera versió del topònim.
+
+Aquest botó permet filtrar de manera ràpida els topònims que han incorporat usuaris que pertanyen a la organització que posa al text del botó, o eliminar el filtre amb el botó "Tots". Això està pensat per facilitar que els usuaris treballin amb subconjunts de topònims, i permet organitzar-los en grups de treball.
+
+>[!NOTE]
+>El filtre d'organització no es desa com a part del filtre de topònims. Està pensat més aviat com una drecera ràpida per separar grups de topònims.
+
+### 3. Filtre de topònims
+
+El filtre de topònims permet crear filtres sobre el llistat de topònims mitjançant expressions lògiques. Aquests filtres poden ser relativament complexos, i per aquest motiu es poden desar i recuperar posteriorment.
+
+>[!NOTE] 
+>Els filtres aplicats es manifesten tant a la vista tabular, com al mapa. El mapa només mostrarà la geometria associada a les darreres versions dels >topònims que >compleixen les condicions de filtre.
+
+Quan es clica el botó "Afegir condició", s'afegeix una condició en blanc a la llista de condicions. Per eliminar una condició, simplement fem clic al botó "Esborrar" de la llista de condicions.
+
+| ![](images/ca/filtre_sites.png) | 
+|:--:| 
+| *Afegint condició en blanc* |
+
+Cada condició afegida té les columnes:
+
+#### 3.1 Operador
+
+A la primera condició que afegim, aquesta columna està en blanc. Serveix per concatenar condicions, i ens permet concatenar-les amb els operadors lògics AND ò OR. Si concatenem dues condicions amb AND, només es mostraran els topònims que compleixin les dues condicions. Si usem l'operador OR, es mostraran els topònims que compleixin qualsevol de les dues condicions.
+
+#### 3.2 NOT
+
+Aquesta columna permet negar la condició. Si s'activa, la condició actual s'inverteix.
+
+#### 3.3 Condició i Valor
+
+La llista de condicions (i valors de les mateixes) per les quals podem aplicar un filtre. Per cadascuna de les condicions anteriors, podem especificar un valor. En alguns casos el valor es tria d'una llista, en altres casos s'escriu o es digitalitza un element geogràfic sobre el mapa. La llista de condicions/valors són:
+
+1. <b>Nom:</b> El nom del topònim. Aquest camp accepta una cadena de text, que pot ser parcial. Per exemple, si afegim 'aba' com a condició de nom, això ens tornarà "Abadiño", "Abanga-Bigne", "Abanto" ...
+1. <b>Autor:</b> L'autor del topònim, a triar de la llista d'usuaris de l'aplicació.
+1. <b>Tipus:</b> El tipus de topònim, a triar del tesaure de Tipus de topònims.
+1. <b>Aquàtic?:</b> Ens permet triar topònims aquàtics i terrestres. Els valors possibles són "Sí" (per seleccionar topònims Aquàtics) o "No" (per terrestres).
+1. <b>Versió:</b> Qualificador de Versió del topònim. Es tria de la llista del Tesaure de Qualificadors de versió.
+1. <b>Filtre geogràfic:</b> Ens permet delimitar sobre el mapa un àrea, i ens tornarà els topònims inclosos en aquesta àrea.
+1. <b>Inclosos a:</b> Ens permet fer una selecció jeràrquica. Per exemple, si triem "Europa", ens retornarà tots els topònims dins d'Europa.
 
