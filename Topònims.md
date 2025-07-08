@@ -130,6 +130,20 @@ Per digitalitzar manualment sobre el mapa, fem servir els controls que hi ha a l
 
 - ![](images/map_delete_edit.png) Controls d'edició/esborrat. Aquests controls ens permeten ajustar geometries ja creades, o eliminar-les. En el cas de l'edició, podem fer clic i arrossegar per moure vèrtexs ja existents, o crear vèrtexs nous clicant sobre els vèrtexs intermitjos. Per eliminar, només cal clicar la icona d'eliminar i fer "Save".
 
+#### 3.5 Desar i recuperar filtres
+
+Pot convenir desar les condicions d’una cerca de manera que les condicions d’una determinada cerca siguin disponibles per a futures consultes de forma fàcil i ràpida. Això pot interessar quan s’han creat filtres amb moltes condicions i/o s’espera repetir la consulta amb certa freqüència. Què cal fer:
+
+| ![](images/ca/save_filter_site_ca.png) | 
+|:--:| 
+| *Control de desat i càrrega de filtres* |
+
+- Per desar una selecció de condicions, cal assignar-li un nom a la finestreta *Carregar filtre* i a continuació clicar el botó *Desar i filtrar*. Amb aquesta
+operació s’obtenen els resultats de la consulta i alhora es desen les condicions de la mateixa sota el nom assignat.
+- Per activar un filtre desat s’escriu el nom d’aquest a la finestreta *Carregar filtre*; els tres primers caràcters escrits obren la llista dels filtres desats coincidents. A continuació es despleguen les condicions del filtre escollit i només cal executar la cerca.
+- En cas d’oblit del nom del filtre desat que es vol activar, es pot obrir el llistat complert clicant Llista de filtres de topònims situada a la pestanya de Topònims.
+- Per editar un filtre desat, primer el carreguem. Aleshores es modifica com convingui (afegint o traient condicions, etc). Finalment es clica Desar i filtrar. L’aplicació donarà un avís de Ja existeix un filtre amb aquest nom; només cal confirmar que es vol desar el filtre per salvar els canvis fets
+
 ### 4. Llistat tabular de topònims
 
 En aquesta taula es mostra el llistat de topònims que compleixen les condicions de filtre actuals, o tots si no hi ha cap filtre aplicat. La taula està paginada, i cada pàgina mostra 25 registres. A sobre la taula tenim una etiqueta que ens informa sobre els topònims que estem mostrant a la taula, i el total de registres.
