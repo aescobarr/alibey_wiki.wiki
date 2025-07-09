@@ -1,5 +1,6 @@
 1. <a href="#toponims">Topònims</a>
 1. <a href="#llistat">Llistat de topònims</a>
+1. <a href="#afegir_toponims">Afegir nou topònim</a>
 
 <a name="toponims" />
 
@@ -119,16 +120,20 @@ La llista de condicions (i valors de les mateixes) per les quals podem aplicar u
 
 Si es tria una condició de Filtre geogràfic, el filtre inspecciona el mapa per trobar la geometria definida per l'usuari i aplicar el filtre. Hi ha dues maneres possibles d'aplicar aquest filtre:
 
-- Digitalitzar manualment una geometria sobre el mapa usant les eines d'edició.
-- Importar un shapefile usant el botó ![](images/ca/import_shapefile_site_ca.png) al peu del mapa.
+- Digitalitzar manualment una geometria sobre el mapa usant les eines d'edició:
+    Per digitalitzar manualment sobre el mapa, fem servir els controls que hi ha a la part esquerra del mapa:
 
-Per digitalitzar manualment sobre el mapa, fem servir els controls que hi ha a la part esquerra del mapa:
+    - ![](images/map_zoom.png) Controls de zoom. Permeten allunyar i apropar el mapa.
 
-- ![](images/map_zoom.png) Controls de zoom. Permeten allunyar i apropar el mapa.
+    - ![](images/map_edit.png) Controls de dibuix. Habitualment usarem el control de polígon; quan fem clic sobre aquest control, cada clic que fem sobre el mapa colocarà un vèrtex del polígon. Quan tornem a fer clic sobre el primer vèrtex, es tancarà el polígon.
 
-- ![](images/map_edit.png) Controls de dibuix. Habitualment usarem el control de polígon; quan fem clic sobre aquest control, cada clic que fem sobre el mapa colocarà un vèrtex del polígon. Quan tornem a fer clic sobre el primer vèrtex, es tancarà el polígon.
+    - ![](images/map_delete_edit.png) Controls d'edició/esborrat. Aquests controls ens permeten ajustar geometries ja creades, o eliminar-les. En el cas de l'edició, podem fer clic i arrossegar per moure vèrtexs ja existents, o crear vèrtexs nous clicant sobre els vèrtexs intermitjos. Per eliminar, només cal clicar la icona d'eliminar i fer "Save".
 
-- ![](images/map_delete_edit.png) Controls d'edició/esborrat. Aquests controls ens permeten ajustar geometries ja creades, o eliminar-les. En el cas de l'edició, podem fer clic i arrossegar per moure vèrtexs ja existents, o crear vèrtexs nous clicant sobre els vèrtexs intermitjos. Per eliminar, només cal clicar la icona d'eliminar i fer "Save".
+- Importar un shapefile usant el botó ![](images/ca/import_shapefile_site_ca.png) al peu del mapa:
+    Aquesta opció ens permet importar directament un polígon sobre el mapa. Hi ha 2 requisits importants per usar aquest control:
+    - Cal pujar el shapefile com un únic fitxer *.zip que contingui tots els fitxers del shapefile.
+    - El fitxer .zip no pot contenir subcarpetes; tots els fitxers del fitxer shapefile (*.dbf, *.shp, etc) han d'estar directament dins del zip.
+    - El shapefile ha de contenir una geometria vàlida, i ha d'estar en el sistema de referència [EPSG:4326](https://epsg.io/4326).
 
 #### 3.5 Desar i recuperar filtres
 
@@ -149,7 +154,6 @@ operació s’obtenen els resultats de la consulta i alhora es desen les condici
 En aquesta taula es mostra el llistat de topònims que compleixen les condicions de filtre actuals, o tots si no hi ha cap filtre aplicat. La taula està paginada, i cada pàgina mostra 25 registres. A sobre la taula tenim una etiqueta que ens informa sobre els topònims que estem mostrant a la taula, i el total de registres.
 
 Els controls de la taula ens permeten realitzar les accions següents:
-
 - ![](images/ca/add_site_ca.png) Ens permet afegir un nou topònim
 - ![](images/search_box.png) Ens permet fer una cerca ràpida sobre els topònims de la taula. 
 - ![](images/ca/table_site_pagination_ca.png) Controls de paginació de la taula. Ens permeten desplaçar-nos pels registres, saltar a pàgines arbitràries o avançar i retrocedir per les pàgines.
@@ -157,3 +161,59 @@ Els controls de la taula ens permeten realitzar les accions següents:
     - ![](images/edit_button.png) Editar un topònim
     - ![](images/delete_button.png) Eliminar un topònim
     - ![](images/seek_button.png) Fer zoom al mapa sobre el topònim seleccionat
+
+<a name="afegir_toponims" />
+
+## Afegir nou topònim
+
+Clicant en aquest element de menú, podem donar d'alta un nou topònim al sistema. La fitxa del topònim està dividida en varis apartats:
+- Dades bàsiques: la informació descriptiva i d’autoria del topònim.
+- Versions: llistat de versions de georeferenciació del mateix topònim.
+- Dades versió: informació referida cadascuna de les versions.
+- Mapa: mostra la geometria associada a cada versió, així com la informació del centroide/incertesa si aplica.
+
+### Dades bàsiques
+
+Conté dos botons essencials que es repeteixen al final de la pàgina:
+- Desar topònim: desar la nova fitxa o els canvis en una fitxa editada.
+- Tornar al llistat: retorna al llistat de topònims sense desar canvis o després de desar-los.
+
+| ![](images/ca/basic_data_site_ca.png) | 
+|:--:| 
+| *Dades bàsiques del topònim* |
+
+Els camps d'informació són els següents:
+- Nom: cadena de text amb el nom del topònim a la base de dades de col·leccions. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:locality](https://dwc.tdwg.org/terms/#dwc:locality) de l'estàndard Darwin Core.
+- Tipus: categoria administrativa o d’accident geogràfic del topònim segons un desplegable associat al tesaurus Tipus topònim d'Ali-Bey. Camp OBLIGAT.
+- Aquàtic?: marcar sí o no. Per aquàtic s’entén l’àrea d’aigua dolça (de suficient entitat) o salada que és contigua a un topònim terrestre; per exemple quan es parla d’un gran llac o del mar davant d’un municipi. No confondre amb una versió del topònim, ja que en realitat el topònim terrestre i l’aquàtic són espais geogràfics diferents.
+- Sinònims: llista de noms equivalents del topònim actual.
+- Topònim pare: aquest camp actua d’organitzador de la presentació en Arbre dels topònims ja que crea els enllaços entre nodes i derivats. Indica el topònim que "conté" el topònim actual; per exemple per a un Municipi, en aquest control es seleccionaria la Comarca que conté aquest municipi. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography) de l'estàndard Darwin Core.
+
+El control de Topònim pare és una mica complex i requereix una mica d'informació addicional. Hi ha dues maneres possibles de seleccionar el topònim superior:
+- Navegar manualment per l'arbre de topònims i seleccionar el topònim clicant a la casella de selecció
+- El control incorpora una casella de cerca, que permet cercar per nom (no és sensible a majúscules, i pot buscar parts de noms). Quan escriguim una cadena de cerca, apareixerà un desplegable amb totes les possibles coincidències. Quan trobem el topònim que cerquem, si el seleccionem al desplegable quedarà automàticament al control.
+
+En qualsevol dels dos casos, un cop s'ha fet una selecció al control a la part superior apareix un llistat de topònims amb la jerarquia completa. Per exemple, si seleccionem el topònim "Alemanya - Alemanya (estat) (Terrestre)" veurem el següent:
+
+| ![](images/germany_selection_site.png) | 
+|:--:| 
+| *Control de selecció de topònim pare* |
+
+En seleccionar el topònim, el control mostra una etiqueta informant de la selecció i just a sota apareix el missatge "Europa <- Alemanya", que indica la jerarquia des del topònim actual fins al topònim més alt a la jerarquia (habitualment un continent).
+
+Per crear un nou topònim, cal omplir els camps obligatoris (Nom, Tipus i Topònim pare) i clicar en "Desar". Això crea el topònim, i el deixa preparat per afegir-hi versions.
+
+### Versions
+
+Quan hem acabat d'afegir les dades bàsiques, ens apareix el formulari de versions i un missatge indicant que el topònim no té versions i que cal afegir-les.
+
+>[!NOTE]
+>Quan hem afegit les dades bàsiques, tenim dos botons diferents per desar: "Desar Topònim" i "Desar Versió". Aquests botons fan coses diferents: si cliquem a "Desar Topònim"
+>desarem les dades bàsiques. Si cliquem a "Desar Versió", desarem les dades de la versió.
+
+Les versions poden obeir a diverses raons. Una discriminació notable entre versions o categories d’un mateix topònim podria ser la referida a l’àmbit marí o terrestre, quan això és possible. Tanmateix aquesta divisió en realitat representa dos àmbits geogràfics diferents, per la qual cosa ja està previst que un sol qualificador (terrestre/aquàtic) sigui suficient per distingir les dues àrees d’un mateix topònim. Aquests dos àmbits es resolen a Ali-Bey mitjançant dues fitxes separades.
+
+Per a una mateixa fitxa de topònim, l’existència de versions pot respondre a:
+- A una diversitat de recursos cartogràfics externs emprats per estimar la georeferenciació d’un mateix topònim o perquè s’ha calculat segons les eines disponibles en cada moment i per tant s’obtenen versions millorades.
+- Variacions històriques en la superfície assignada al topònim habitualment per raons polítiques i administratives o bèl·liques.
+- Consideracions particulars pròpies de localitats difuses que s’hagin descrit per part de més d’un autor i que suposin extensions entitats cartogràfiques amb diferències relatives.

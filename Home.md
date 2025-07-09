@@ -68,4 +68,44 @@ La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. 
 1. ✅ <b>Iniciar sessió:</b> Obre la finestra de autenticació d'usuari
 1. ✅ <b>Idioma:</b> Selector d'idioma
 
+### Mapes de l'aplicació
 
+En diverses seccions d'Ali-Bey trobem representacions cartogràfiques:
+- Llistats de recursos i de topònims.
+- Fitxes de recursos i de topònims
+- Llistat de capes de georeferenciació.
+
+En tos aquests casos la presentació dels mapes segueix un format molt semblant.
+
+| ![](images/map.png) | 
+|:--:| 
+| *Control de mapes típic d'Ali-Bey* |
+
+S’indica en tot moment la posició del cursor en coordenades sobre una finestreta a la part inferior dreta (Lng/Lat). 
+
+Els controls del mapa de manera breu, són:
+- El zoom (+,-), en combinació amb el cursor que arrossega el mapa, permeten situar aquest en l’àmbit desitjat. La rodeta del ratolí actua igual com a zoom.
+- Per defecte el cursor actua com una maneta o pan i permet agafar i arrossegar l'enquadrament de la imatge sempre i quan es mantingui premut el botó esquerre del ratolí.
+
+Per editar geometries al mapa:
+- L’edició de simetries queda disponible amb els tres botons que permeten delimitar respectivament línies, polígons o punts, al menú de l’esquerra, sota el zoom.
+    | ![](images/map_edit.png) | 
+    |:--:| 
+    | *Controls de digitalització de geometria* |
+    Es clica el botó corresponent per començar a crear la geometria, i s'afegeixen vèrtexs sobre el mapa.
+
+- A continuació hi ha l’opció de desar, modificar els punts o d’eliminar-los: per aquest fi es disposen dos botons més, l’un per editar, l’altra per esborrar. A més es creen petits menús virtuals que permeten actuar sobre el propi procés d’edició.
+    | ![](images/map_delete_edit.png) | 
+    |:--:| 
+    | *Controls d'edició de geometria* |
+
+
+Altres funcions del mapa associades al cursor:
+- En clicar un cop sobre una geometria (un polígon habitualment) s’invoca una pantalla amb la informació bàsica del topònim o del recurs cartogràfic que seleccionat després de prémer aquest botó.
+- Dos clics del botó esquerre activen el zoom sobre el punt on està el cursor.
+
+Per últim hi ha un control de capes:
+- El panell que desplega la gestió de capes està a la part superior dreta. S’obre quan hi passa el cursor per sobre. S’hi pot configurar quines capes són visibles o no al mapa.
+    | ![](images/map_layer_control.png) | 
+    |:--:| 
+    | *Control de capes del mapa* |
