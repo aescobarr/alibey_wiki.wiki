@@ -217,3 +217,21 @@ Per a una mateixa fitxa de topònim, l’existència de versions pot respondre a
 - A una diversitat de recursos cartogràfics externs emprats per estimar la georeferenciació d’un mateix topònim o perquè s’ha calculat segons les eines disponibles en cada moment i per tant s’obtenen versions millorades.
 - Variacions històriques en la superfície assignada al topònim habitualment per raons polítiques i administratives o bèl·liques.
 - Consideracions particulars pròpies de localitats difuses que s’hagin descrit per part de més d’un autor i que suposin extensions entitats cartogràfiques amb diferències relatives.
+
+Els camps d'informació de la versió són els següents:
+- Número versió: identificador numèric de la versió que s’assigna manualment de forma que s’espera que sigui correlativa, començant per el número 1. El codi de la versió té valor per a la gestió de la base de dades de topònims georeferenciats. Camp OBLIGAT.
+- Qualificador versió: una informació idònia per destacar les versions preferents per la seva qualitat i/o segons la variació històrica de l’extensió del topònim; s’informa d’acord amb un desplegable associat al tesaure Qualificadors de versió d'Ali-Bey.
+- Versió capturada del recurs: cal seleccionar un dels recursos documentats a Ali-Bey ( Recursos cartogràfics ); per informar la fitxa n’hi ha prou en escriure al caixetí al menys tres caràcters del nom del recurs per aconseguir el desplegament dels recursos que contenen els caràcters introduïts i seleccionar el que s’escau. Aquest camp es correspon amb el camp [dwc:georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources) de l'estàndard Darwin Core.
+- Protocol de georeferenciació: Indica el protocol exacte que s'ha seguit per georeferenciar la versió. Els protocols es poden trobar al tesaure de Protocols de Georeferenciació. Aquest camp es correspon amb el camp [dwc:georeferenceProtocol](https://dwc.tdwg.org/terms/#dwc:georeferenceProtocol) de l'estàndard Darwin Core.
+- Nom del topònim al recurs: expressió literal del topònim al recurs de referència; no ha de ser necessàriament coincident amb la forma continguda a la base de dades de col·leccions per variacions ortogràfiques, de llengua, errors, etc.Facilita la traçabilitat del procediment seguit de georeferenciació. Camp OBLIGAT. El nom és obligatori perquè permet assignar-li una etiqueta de text a la versió d’un topònim.
+- Data:
+- Coordenada X original
+- Coordenada Y original
+- Coordenada X centroide
+- Coordenada Y centroide
+- Incertesa coordenades
+- Altura profunditat màxima(m)
+- Altura profunditat mínima(m)
+- Cadena metadades calculadora georeferenciació
+- Incertesa calculadora georeferenciació (m)
+- Observacions
