@@ -224,7 +224,7 @@ Els camps d'informació de la versió són els següents:
 - **Versió capturada del recurs:** cal seleccionar un dels recursos documentats a Ali-Bey ( Recursos cartogràfics ); per informar la fitxa n’hi ha prou en escriure al caixetí al menys tres caràcters del nom del recurs per aconseguir el desplegament dels recursos que contenen els caràcters introduïts i seleccionar el que s’escau. Aquest camp es correspon amb el camp [dwc:georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources) de l'estàndard Darwin Core.
 - **Protocol de georeferenciació:** Indica el protocol exacte que s'ha seguit per georeferenciar la versió. Els protocols es poden trobar al tesaure de Protocols de Georeferenciació. Aquest camp es correspon amb el camp [dwc:georeferenceProtocol](https://dwc.tdwg.org/terms/#dwc:georeferenceProtocol) de l'estàndard Darwin Core.
 - **Nom del topònim al recurs:** expressió literal del topònim al recurs de referència; no ha de ser necessàriament coincident amb la forma continguda a la base de dades de col·leccions per variacions ortogràfiques, de llengua, errors, etc.Facilita la traçabilitat del procediment seguit de georeferenciació. Camp OBLIGAT. El nom és obligatori perquè permet assignar-li una etiqueta de text a la versió d’un topònim.
-- **Data:** La data en què s'ha estimat la versió de georeferenciació. Aquest és un control de calendari, que per defecte subministra la data actual. La data és en format DD/MM/YYYY, on per exemple 10/07/2025 es correspon al 10 de Juliol de 2025. Es pot fer servir el control de calendari, o bé escriure directament la data en aquest format a la casella. Aquest camp es correspon amb el camp [dwc:georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate) de l'estàndard Darwin Core.
+- **Data:** La data en què s'ha estimat la versió de georeferenciació. Aquest és un control de calendari, que per defecte subministra la data actual. La data és en format DD/MM/YYYY, on per exemple 10/07/2025 es correspon al 10 de Juliol de 2025. Es pot fer servir el control de calendari, o bé escriure directament la data en aquest format a la casella. Aquest és un camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate) de l'estàndard Darwin Core.
 
 Els camps llistats a continuació són els camps que temàticament fan referència a les dades de georeferenciació:
 - **Coordenada X original:** valor de la coordenada del topònim a l’eix de les X (abscisses) segons el recurs emprat; dependrà del sistema de referència del propi recurs. La notació decimal serà l’europea, amb la coma «,» (p.e. 1,12345), amb independència que s’introdueixin les dades amb punt o coma decimal.
@@ -317,4 +317,39 @@ Si fem clic en editar, la geometria canvia. Els vèrtexs apareixen, i la vora de
 
 Podem modificar els vèrtexs clicant i arrossegant. Entre els vèrtexs reals apareixen vèrtexs translúcids, que ens permeten si hi fem clic crear un vèrtex intermedi addicional. 
 
+| ![](images/edit_polygon_drag_vertex.png) | 
+|:--:| 
+| *Edició de geometria* |
+
 En el moment en que fem "Save", es modificarà la geometria, però també es recalcularà el centroide i la incertesa d'acord a aquesta nova geometria.
+
+#### Importació de shapefiles
+
+La importació de shapefiles és més simple, i permet la importació de geometries externes, com podrien ser uns límits administratius. Per importar un shapefile cal tenir els requisits següents:
+- Fitxer shapefile amb geometria vàlida, en el sistema de referència EPSG:4326.
+- Un shapefile està constituit per varis fitxers. Cal crear un fitxer zip amb tots els fitxers del shapefile. El fitxer zip no pot contenir subcarpetes; és un fitxer d'un sol nivell de fondària amb tots els fitxers del shapefile original a l'arrel
+
+Per importar, només cal clicar el botó ![](images/import_shapefile_site_ca.png). Ens apareixerà un explorador de fitxers; en el qual seleccionem el fitxer zip amb el shapefile. Si tot va bé, s'importarà la geometria i es calcularà el centroide i incertesa.
+
+>[!NOTE]
+>Si és necessari, es pot modificar una geometria importada tal com s'ha descrit a l'apartat anterior.
+
+### Finalitzant edició de versió, i versions següents
+
+Un cop tenim tots els camps de la fitxa plens i la geometria afegida, fem clic al botó "Desar versió". En aquest moment ja tenim el que es considera un topònim complet, amb les dades bàsiques i una versió.
+
+Ens apareix un bloc addicional a la fitxa que no estava present mentre afegíem la primera versió. 
+
+| ![](images/ca/site_versions_bar_ca.png) | 
+|:--:| 
+| *Secció de versions* |
+
+La taula ens mostra totes les versions d'un topònim donat. Per defecte, i si arribem a aquesta pantalla a través del llistat de topònims, la versió que es mostra per defecte és la darrera. Però podem editar qualsevol versió usant el botó d'edició de la taula ![](images/edit_button.png). El mateix per l'esborrat; si volem esborrar una versió concreta podem fer clic al botó d'esborrar al costat del la versió ![](images/delete_button.png).
+
+A la hora d'afegir noves versions, tenim dues opcions:
+
+- Podem afegir una nova versió des de zero, usant el botó "Afegir nova versió"
+- Podem fer una còpia de la darrera versió del topònim amb el botó "Copiar darrera versió". Això ens copiarà tots els camps a una nova versió, que podem editar per introduïr les diferències amb la versió prèvia. 
+
+>[!NOTE]
+>En cas de copiar una versió, es repliquen tots els camps exactament excepte la Data, que s'estableix per defecte a la data actual (aquest camp també es pot modificar a posteriori)
