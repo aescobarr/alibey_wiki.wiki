@@ -25,10 +25,10 @@ Accedim a les funcionalitats de topònims a través del menú -> Topònims. Teni
 | *Elements del menú de topònims* |
 
 
-- <b>Llistat:</b> el llistat de topònims es composa d'un llistat tabular, a més d'un mapa que mostra la geometria associada als topònims.
-- <b>Afegir nou topònim:</b> Accés directe a donar d'alta un nou topònim a la base de dades.
-- <b>Arbre:</b> representació jeràrquica del llistat de topònims. 
-- <b>Llistat de filtres de topònims:</b> l'eina de llistat de topònims disposa d'un filtre que permet desar les configuracions del filtre. Aquest llistat de filtres es pot consultar en aquesta secció.
+- **Llistat:** el llistat de topònims es composa d'un llistat tabular, a més d'un mapa que mostra la geometria associada als topònims.
+- **Afegir nou topònim:** Accés directe a donar d'alta un nou topònim a la base de dades.
+- **Arbre:** representació jeràrquica del llistat de topònims. 
+- **Llistat de filtres de topònims:** l'eina de llistat de topònims disposa d'un filtre que permet desar les configuracions del filtre. Aquest llistat de filtres es pot consultar en aquesta secció.
 
 >[!NOTE]
 >Cada topònim present a la base de dades conté una referència al topònim que el conté ( per exemple, el municipi d'<i>Abadiño</i> està contingut dins de la >província de <i>Bizkaia</i> ), de manera que això permet representar el llistat en forma d'arbre amb els contenidors als nivells superiors i els continguts als >nivells inferiors i descendents.
@@ -108,13 +108,13 @@ Aquesta columna permet negar la condició. Si s'activa, la condició actual s'in
 
 La llista de condicions (i valors de les mateixes) per les quals podem aplicar un filtre. Per cadascuna de les condicions anteriors, podem especificar un valor. En alguns casos el valor es tria d'una llista, en altres casos s'escriu o es digitalitza un element geogràfic sobre el mapa. La llista de condicions/valors són:
 
-1. <b>Nom:</b> El nom del topònim. Aquest camp accepta una cadena de text, que pot ser parcial. Per exemple, si afegim 'aba' com a condició de nom, això ens tornarà "Abadiño", "Abanga-Bigne", "Abanto" ...
-1. <b>Autor:</b> L'autor del topònim, a triar de la llista d'usuaris de l'aplicació.
-1. <b>Tipus:</b> El tipus de topònim, a triar del tesaure de Tipus de topònims.
-1. <b>Aquàtic?:</b> Ens permet triar topònims aquàtics i terrestres. Els valors possibles són "Sí" (per seleccionar topònims Aquàtics) o "No" (per terrestres).
-1. <b>Versió:</b> Qualificador de Versió del topònim. Es tria de la llista del Tesaure de Qualificadors de versió.
-1. <b>Filtre geogràfic:</b> Ens permet delimitar sobre el mapa un àrea, i ens tornarà els topònims inclosos en aquesta àrea.
-1. <b>Inclosos a:</b> Ens permet fer una selecció jeràrquica. Per exemple, si triem "Europa", ens retornarà tots els topònims dins d'Europa.
+1. **Nom:** El nom del topònim. Aquest camp accepta una cadena de text, que pot ser parcial. Per exemple, si afegim 'aba' com a condició de nom, això ens tornarà "Abadiño", "Abanga-Bigne", "Abanto" ...
+1. **Autor:** L'autor del topònim, a triar de la llista d'usuaris de l'aplicació.
+1. **Tipus:** El tipus de topònim, a triar del tesaure de Tipus de topònims.
+1. **Aquàtic?:** Ens permet triar topònims aquàtics i terrestres. Els valors possibles són "Sí" (per seleccionar topònims Aquàtics) o "No" (per terrestres).
+1. **Versió:** Qualificador de Versió del topònim. Es tria de la llista del Tesaure de Qualificadors de versió.
+1. **Filtre geogràfic:** Ens permet delimitar sobre el mapa un àrea, i ens tornarà els topònims inclosos en aquesta àrea.
+1. **Inclosos a:** Ens permet fer una selecció jeràrquica. Per exemple, si triem "Europa", ens retornarà tots els topònims dins d'Europa.
 
 #### 3.4 Filtres geogràfics
 
@@ -235,3 +235,86 @@ Els camps llistats a continuació són els camps que temàticament fan referènc
 - **Cadena metadades calculadora georeferenciació:** En aquest camp enganxarem la informació obtinguda a la (Georeferencing calculator)[https://georeferencing.org/georefcalculator/gc.html], després d'omplir la calculadora i clicar en els botons "Calculate" i "Copy".
 - **Incertesa calculadora georeferenciació (m):** En aquesta casella hi posarem únicament el valor d'incertesa extret de la (Georeferencing calculator)[https://georeferencing.org/georefcalculator/gc.html].
 - **Observacions:** camp de notes lliure per deixar constància de particularitats en el procés de georeferenciació. És un camp rellevant per informar de decisions preses o de les assumpcions suposades per delimitar l’àmbit geogràfic de la localitat o per estimar-ne finalment la georeferenciació. Aquest camp es correspon amb el camp [dwc:georeferenceRemarks](https://dwc.tdwg.org/terms/#dwc:georeferenceRemarks) de l'estàndard Darwin Core.
+
+### Geometria de versions
+
+El mapa mostra la cartografia de la versió del topònim. En vermell es mostra una geometria de prova digitalitzada, en aquest cas un polígon. El cercle blau representa el cercle mínim contenidor (Minimum Bounding Circle) (TODO: Detalls càlcul centroide ), mentre que el marcador de punt ens indica la ubicació del centroide.
+
+| ![](images/site_version_map.png) | 
+|:--:| 
+| *Control de mapes de versions de topònims* |
+
+El camp de mapa permet afegir informació geomètrica a la versió, i aquesta informació s'usa per calcular els camps:
+- Coordenada Y centroide (lat), expressada en graus decimals.
+- Coordenada X centroide (long), expressada en graus decimals.
+- Incertesa de coordenades, expressada en metres.
+
+Hi ha 2 vies possibles per incorporar aquesta informació:
+- Digitalització manual al mapa de la informació geogràfica, usant els controls de digitalització
+- Importació de la geometria en format shapefile i sistema de referència EPSG:4326
+
+#### Digitalització manual
+
+La digitalització manual permet 3 tipus de geometries: punts, línies i polígons. En el cas de línies i polígons, la incertesa de coordenades es deriva de la pròpia geometria a partir del càlcul del Cercle Mínim Contenidor(TODO: Referència). En el cas de punts, s'ha d'especificar la incertesa manualment.
+
+#### Punts
+
+En aquest cas, es fa l'entrada de coordenades via teclat. Per activar aquesta funció, cliquem al botó ![](images/site_keyboard_coords.png). Això farà que ens aparegui un diàleg com aquest:
+
+| ![](images/ca/site_keyboard_capture_ca.png) | 
+|:--:| 
+| *Captura de coordenades per teclat* |
+
+Els valors informats als camps de coordenades originals són literalment els que s’han trobat en el recurs. Si es consideren vàlids i corresponen amb l’estàndard del Museu són els valors a introduir en els camps definitius. En cas contrari, caldrà reprojectar els valors per disposar dels que finalment s’incorporin a la fitxa. En qualsevol cas, aquests valors s'informen en coordenades en latitud/longitud en graus decimals (p.ex Lng: 1.66, Lat: 42.02) projectats al sistema de referència EPSG:4326.
+
+És imprescindible anotar un valor d’Incertesa de coordenades . En cas que no es conegui li correspon un valor “-1”. El valor “0” queda reservat per indicar la incertesa nul·la.
+
+Ocasionalment es pot jutjar que hi ha discrepància entre la posició obtinguda segons les coordenades del recurs emprat i la posició del topònim al mapa; en aquest cas el procés de georeferenciació s'inicia en una primera fase de localització gràcies a un recurs cartogràfic que després s'ajusta sobre el mapa. La documentació d'aquest procés parteix de les dades proporcionades pel recurs i es completa amb l'anotació corresponent al camp Observacions del topònim per informar de l'ajustament seguit: raons, referències, etc.
+
+#### Línies, Polígons
+
+La digitalització manual de línies i polígons és aproximada, però Ali-Bey proporciona eines per fer-la el més precisa possible. El primer que cal fer abans de començar a digitalitzar és situar-nos a l'àrea d'interès. Per aconseguir això, podem usar els controls de navegació del mapa:
+
+- Per desplaçar el mapa podem usar la mà; si desplacem el punter del mouse sobre el mapa el cursor canviarà a una icona de mà. Si fem clic amb el botó esquerre "agafem" el mapa, i si fem lliscar el mapa el desplacem.
+- Per acostar o allunyar el mapa podem posar els controls de zoom:
+    - ![](images/map_zoom.png)
+    - O també podem usar la roda del mouse si està disponible.
+
+Un cop estem situats a la zona desitjada, ens interessa tenir referències al mapa que ens ajudin a delimitar el topònim de la manera més acurada possible. Per aquest propòsit, podem usar el control de capes ![](images/map_layer_control.png). Les capes de referència disponibles són:
+- **Open Street Map:** És una capa de carrers, amb certa informació topogràfica.
+- **Bing Maps Aerial:** Ortofotos del servei Bing de Microsoft. Té prou resolució com per aïllar elements de manera visual sobre el terreny.
+- **Bing Maps Aerial+Roads:** És la mateixa capa d'ortofotos, amb informació addicional sobre vies de comunicació.
+- **Bing Maps Roads:** Capa de vies de comunicació, sense ortofotos.
+- **Bing Maps Roads Dark:** Capa de vies de comunicació, sense ortofotos i amb una paleta fosca d'alt contrast.
+
+Per iniciar la digitalització, fem clic a la icona apropiada. 
+- ![](images/edit_line.png) per línies
+- ![](images/edit_polygon.png) per polígons
+
+Quan fem clic ens apareix l'interfície següent:
+
+| ![](images/polygon_edit_site.png) | 
+|:--:| 
+| *Inici digitalització* |
+
+Cada clic afegeix un vèrtex al polígon. Si un vèrtex queda mal situat, podem eliminar-lo fent clic al botó "Delete last point". Per finalitzar la digitalització, tornem a clicar al vèrtex inicial, o bé fem clic al botó "Finish".
+
+| ![](images/polygon_edit_in_progress_polygon.png) | 
+|:--:| 
+| *Digitalització en curs* |
+
+Quan fem clic en el darrer vèrtex, es tanca el polígon i es calculen el centroide i la incertesa.
+
+| ![](images/polygon_edit_finished_polygon.png) | 
+|:--:| 
+| *Digitalització finalitzada* |
+
+La geometria no és definitiva i es pot modificar (eliminar o editar):
+- ![](images/delete_geometry_button.png) per esborrar
+- ![](images/edit_geometry_button.png) per editar
+
+Si fem clic en editar, la geometria canvia. Els vèrtexs apareixen, i la vora del polígon canvia a una línia discontínua. Apareixen dos botons "Save" i "Cancel" al costat del botó d'editar. El botó "Save" aplica els canvis, mentre que "Cancel" descarta tots els canvis i ens deixa la geometria tal com la teníem abans de començar a modificar.
+
+Podem modificar els vèrtexs clicant i arrossegant. Entre els vèrtexs reals apareixen vèrtexs translúcids, que ens permeten si hi fem clic crear un vèrtex intermedi addicional. 
+
+En el moment en que fem "Save", es modificarà la geometria, però també es recalcularà el centroide i la incertesa d'acord a aquesta nova geometria.
