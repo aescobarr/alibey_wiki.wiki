@@ -96,15 +96,15 @@ El filtre de topònims permet crear filtres sobre el llistat de topònims mitjan
 
 Cada condició afegida té les columnes:
 
-#### 3.1 Operador
+#### Operador
 
 A la primera condició que afegim, aquesta columna està en blanc. Serveix per concatenar condicions, i ens permet concatenar-les amb els operadors lògics AND ò OR. Si concatenem dues condicions amb AND, només es mostraran els topònims que compleixin les dues condicions. Si usem l'operador OR, es mostraran els topònims que compleixin qualsevol de les dues condicions.
 
-#### 3.2 NOT
+#### NOT
 
 Aquesta columna permet negar la condició. Si s'activa, la condició actual s'inverteix.
 
-#### 3.3 Condició i Valor
+#### Condició i Valor
 
 La llista de condicions (i valors de les mateixes) per les quals podem aplicar un filtre. Per cadascuna de les condicions anteriors, podem especificar un valor. En alguns casos el valor es tria d'una llista, en altres casos s'escriu o es digitalitza un element geogràfic sobre el mapa. La llista de condicions/valors són:
 
@@ -116,7 +116,7 @@ La llista de condicions (i valors de les mateixes) per les quals podem aplicar u
 1. **Filtre geogràfic:** Ens permet delimitar sobre el mapa un àrea, i ens tornarà els topònims inclosos en aquesta àrea.
 1. **Inclosos a:** Ens permet fer una selecció jeràrquica. Per exemple, si triem "Europa", ens retornarà tots els topònims dins d'Europa.
 
-#### 3.4 Filtres geogràfics
+#### Filtres geogràfics
 
 Si es tria una condició de Filtre geogràfic, el filtre inspecciona el mapa per trobar la geometria definida per l'usuari i aplicar el filtre. Hi ha dues maneres possibles d'aplicar aquest filtre:
 
@@ -135,7 +135,7 @@ Si es tria una condició de Filtre geogràfic, el filtre inspecciona el mapa per
     - El fitxer .zip no pot contenir subcarpetes; tots els fitxers del fitxer shapefile (*.dbf, *.shp, etc) han d'estar directament dins del zip.
     - El shapefile ha de contenir una geometria vàlida, i ha d'estar en el sistema de referència [EPSG:4326](https://epsg.io/4326).
 
-#### 3.5 Desar i recuperar filtres
+#### Desar i recuperar filtres
 
 Pot convenir desar les condicions d’una cerca de manera que les condicions d’una determinada cerca siguin disponibles per a futures consultes de forma fàcil i ràpida. Això pot interessar quan s’han creat filtres amb moltes condicions i/o s’espera repetir la consulta amb certa freqüència. Què cal fer:
 
