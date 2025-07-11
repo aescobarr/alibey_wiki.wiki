@@ -1,6 +1,8 @@
 1. <a href="#toponims">Topònims</a>
 1. <a href="#llistat">Llistat de topònims</a>
 1. <a href="#afegir_toponims">Afegir nou topònim</a>
+1. <a href="#arbre">Arbre</a>
+1. <a href="#llistat_filtres_toponims">Llistat de filtres de topònims</a>
 
 <a name="toponims" />
 
@@ -78,6 +80,7 @@ Aquest botó permet filtrar de manera ràpida els topònims que han incorporat u
 >[!NOTE]
 >El filtre d'organització no es desa com a part del filtre de topònims. Està pensat més aviat com una drecera ràpida per separar grups de topònims.
 
+<a name="filtre_toponims" />
 ### 3. Filtre de topònims
 
 El filtre de topònims permet crear filtres sobre el llistat de topònims mitjançant expressions lògiques. Aquests filtres poden ser relativament complexos, i per aquest motiu es poden desar i recuperar posteriorment.
@@ -353,3 +356,38 @@ A la hora d'afegir noves versions, tenim dues opcions:
 
 >[!NOTE]
 >En cas de copiar una versió, es repliquen tots els camps exactament excepte la Data, que s'estableix per defecte a la data actual (aquest camp també es pot modificar a posteriori)
+
+<a name="arbre" />
+
+## Arbre
+
+L'arbre de topònims és una visualització de tots els topònims que estan presents a la base de dades, que s'aprofita de l'estructura jeràrquica dels topònims. Tots els topònims estan continguts dins d'un altre topònim (per exemple, els municipis estan dins de comarques). A nivell de l'aplicació, això vol dir que quan donem d'alta un nou topònim especifiquem quin és el topònim superior. 
+D'aquesta manera, cada topònim té un sol topònim superior, i a la inversa cada topònim pot contenir múltiples topònims. Aquesta és una estructura clàssica d'arbre.
+
+| ![](images/ca/site_tree_ca.png) | 
+|:--:| 
+| *Arbre de topònims* |
+
+L'Arbre es mostra originalment plegat. Fent clic en diferents elements de l'arbre podem fer:
+- Si cliquem en el triangle ![](images/site_tree_triangle.png) a l'esquerra d'un topònim despleguem el nivell actual de l'arbre
+- Si cliquem directament al nom del topònim, aquest es selecciona i apareix una icona de llapis a la dreta del nom ![](images/site_tree_edit.png). Si cliquem aquesta icona anirem directament a la fitxa del topònim.
+
+Per a una estructuració més còmode de l'arbre pot convenir crear en algun moment nodes que permetin ordenar topònims subordinats. Aquests nodes no necessàriament tenen sentit en la georeferenciació i per tant la fitxa pot quedar incompleta i limitada a les dades imprescindibles: nom del topònim (el sabem), número de versió (la 1 per defecte) i nom del topònim al recurs (repetiríem el nom). Tanmateix convé qualificar la versió amb el terme “Pendent”, per controlar que topònims buits de dades apareguin en llistats de cerques on no aportin valor.
+
+<a name="llistat_filtres_toponims" />
+
+## Llistat de filtres de topònims
+
+A l'apartat <a href="#filtre_toponims">Filtre de topònims</a> ja hem descrit com crear filtres de topònims. Aquests filtres es poden desar de tal manera que sigui senzill recuperar de manera ràpida un filtre més o menys complex.
+
+Al llistat de filtres tenim la col·lecció completa de filtres, amb el seu nom i descripció. 
+
+| ![](images/ca/site_filters_list_ca.png) | 
+|:--:| 
+| *Llistat de filtres de topònim* |
+
+La taula és un control paginat, que mostra fins a 25 registres per pàgina. Aquesta taula permet:
+- Ordenar els resultats per nom de filtre.
+- Cercar filtres per nom amb la icona de lupa
+
+També permet esborrar filtres amb el botó "Esborrar".
