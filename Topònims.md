@@ -242,7 +242,7 @@ Els camps llistats a continuació són els camps que temàticament fan referènc
 
 ### Geometria de versions
 
-El mapa mostra la cartografia de la versió del topònim. En vermell es mostra una geometria de prova digitalitzada, en aquest cas un polígon. El cercle blau representa el cercle mínim contenidor (Minimum Bounding Circle) (TODO: Detalls càlcul centroide ), mentre que el marcador de punt ens indica la ubicació del centroide.
+El mapa mostra la cartografia de la versió del topònim. En vermell es mostra una geometria de prova digitalitzada, en aquest cas un polígon. El cercle blau representa el cercle mínim contenidor [Smallest Enclosing Circle](https://en.wikipedia.org/wiki/Smallest-circle_problem) (TODO: Detalls càlcul centroide ), mentre que el marcador de punt ens indica la ubicació del centroide.
 
 | ![](images/site_version_map.png) | 
 |:--:| 
@@ -337,6 +337,27 @@ Per importar, només cal clicar el botó ![](images/import_shapefile_site_ca.png
 
 >[!NOTE]
 >Si és necessari, es pot modificar una geometria importada tal com s'ha descrit a l'apartat anterior.
+
+#### Càlcul d'incertesa de coordenades
+
+Quan s'afegeix geometria a una versió, es calcula un centre un i un radi d'incertesa. El mètode de càlcul del centre ha patit una evolució al llarg del desenvolupament d'Ali_Bey. L'algorisme original usava el mètode de Punt-Radi, en el qual el punt es considerava el [centroide](https://ca.wikipedia.org/wiki/Baricentre) de la geometria, i el radi es determinava a partir del vèrtex sobre la geometria més allunyat del centroide.
+
+Aquest mètode té dos problemes:
+- En cas de geometries convexes (per exemple un polígon amb forma aproximada de lletra "c") el centroide cau fora de la geometria. Aquesta situació no és massa apropiada per al tractament de topònims.
+- En alguns casos, la distància entre el centroide i el vèrtex més allunyat té certa tendència a sobreestimar l'error. 
+
+Per solventar aquests problemes, es va proposar un nou algorisme per calcular la incertesa de coordenades. L'algorisme funciona de la manera següent:
+- Es calcula el centroide de la geometria original, en projecció EPSG:4326
+- La geometria es transforma a una projecció [Azimutal Equidistant](https://ca.wikipedia.org/wiki/Projecci%C3%B3_azimutal_equidistant), amb el centre de la nova projecció al centroide calculat al pas anterior. Aquesta transformació és necessària per calcular sense distorsions el cercle mínim que conté la geometria.
+- Es calcula el centre mínim. El punt central d'aquest cercle mínim es considera el centroide; aquest centroide pot caure a dins o a fora de la geometria
+    - Si cau a dins, ja hem acabat. Tenim com a centroide el centre del cercle mínim, i com a incertesa el radi d'aquest cercle mínim
+    - Si cau a fora, continuem
+- Cal corregir el centre per tal que caigui dins de la geometria. Per fer això,
+- Es seleccionen a l'atzar 50 vèrtexs de la geometria, espaiats de manera homogènia
+- Es determina el punt més proper al centre del cercle mínim, sobre la geometria. Si es correspon amb un vèrtex, s'inclou a la mostra de 50 presa en el pas anterior. Si no, es crea un vèrtex imaginari i s'afegeix.
+- Es recalculen centres mínims contenidors des del punt més proper al cercle mínim original, i vèrtexs adjacents. S'acaba triant com a centroide definitiu el que dóna la incertesa més baixa.
+
+Aquest és el mateix algorisme que fa servir l'aplicatiu de GBIF [Geopick](https://geopick.gbif.org/). La descripció en detall de l'algorisme es pot trobar en aquest [Jupyter Notebook](https://github.com/rtdeb/GeoPickNB/blob/main/notebooks/geopick_uncertainty.ipynb).
 
 ### Finalitzant edició de versió, i versions següents
 
