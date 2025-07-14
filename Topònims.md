@@ -33,7 +33,7 @@ Accedim a les funcionalitats de topònims a través del menú -> Topònims. Teni
 - **Llistat de filtres de topònims:** l'eina de llistat de topònims disposa d'un filtre que permet desar les configuracions del filtre. Aquest llistat de filtres es pot consultar en aquesta secció.
 
 >[!NOTE]
->Cada topònim present a la base de dades conté una referència al topònim que el conté ( per exemple, el municipi d'<i>Abadiño</i> està contingut dins de la >província de <i>Bizkaia</i> ), de manera que això permet representar el llistat en forma d'arbre amb els contenidors als nivells superiors i els continguts als >nivells inferiors i descendents.
+>Cada topònim present a la base de dades conté una referència al topònim que el conté ( per exemple, el municipi d'<i>Abadiño</i> està contingut dins de la província de <i>Bizkaia</i> ), de manera que això permet representar el llistat en forma d'arbre amb els contenidors als nivells superiors i els continguts als nivells inferiors i descendents.
 
 <a name="llistat" />
 
