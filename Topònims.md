@@ -81,6 +81,7 @@ Aquest botó permet filtrar de manera ràpida els topònims que han incorporat u
 >El filtre d'organització no es desa com a part del filtre de topònims. Està pensat més aviat com una drecera ràpida per separar grups de topònims.
 
 <a name="filtre_toponims" />
+
 ### 3. Filtre de topònims
 
 El filtre de topònims permet crear filtres sobre el llistat de topònims mitjançant expressions lògiques. Aquests filtres poden ser relativament complexos, i per aquest motiu es poden desar i recuperar posteriorment.
