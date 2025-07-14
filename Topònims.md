@@ -43,7 +43,7 @@ Accedim a les funcionalitats de topònims a través del menú -> Topònims. Teni
 |:--:| 
 | *Pantalla principal de la llista de topònims* |
 
-Si fem clic al botó de la part superior dreta ![](images/hamburger.png) es desplegarà la llista tabular de topònims. 
+La pantalla principal mostra per defecte les geometries associades a les darreres versions de topònims. Si fem clic al botó de la part superior dreta ![](images/hamburger.png) es desplegarà la llista tabular de topònims. 
 
 | ![](images/site_list_tabular.png) | 
 |:--:| 
