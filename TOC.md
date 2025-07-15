@@ -1,4 +1,3 @@
-1. <a href="#recursos">Recursos de georeferenciació</a>
 1. <a href="#utilitats">Utilitats</a>
 1. <a href="#tesaures">Tesaures</a>
 1. <a href="#grafiques">Gràfiques</a>
