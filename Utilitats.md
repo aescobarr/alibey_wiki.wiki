@@ -5,7 +5,7 @@
 1. <a href="#grafiques">Gràfiques</a>
 1. <a href="#edicio_menu_utilitats">Edició menú utilitats</a>
 
-Aquesta secció conté eines que poden ser d'utilitat en el dia a dia d'Ali-Bey. Hi ha 2 grans blocs; la primera secció del menú d'utilitats conté eines "pròpies" que es troben dins d'Ali-Bey, la segona secció conté enllaços externs d'utilitat i és configurable (veure (Edició menú utilitats)[#edicio_menu_utilitats] més endavant).
+Aquesta secció conté eines que poden ser d'utilitat en el dia a dia d'Ali-Bey. Hi ha 2 grans blocs; la primera secció del menú d'utilitats conté eines "pròpies" que es troben dins d'Ali-Bey, la segona secció conté enllaços externs d'utilitat i és configurable (veure <a href="#edicio_menu_utilitats">Edició menú utilitats</a> més endavant).
 
 <a name="cerca_toponims" />
 
@@ -44,3 +44,10 @@ Cal que el fitxer d'entrada sigui un shapefile comprimit en un zip. Altres consi
 - Els atributs que tingui el fitxer shapefile són ignorats. La única cosa que intervé en el càlcul és la geometria.
 - La incertesa de coordenades es calcula com el punt més allunyat de la corba del polígon, contant des del centroide. Si la geometria conté múltiples polígons, aquests es fusionen i es considera la geometria resultant com un sol polígon.
 
+<a name="importacio_toponims" />
+
+## Importació de topònims
+
+En determinats processos i circumstàncies és recomanable establir procediments de georeferenciació massiva. La necessitat de posar en funcionament procediments altament eficients és ineludible a la vista del nombre de registres de la base de dades de col·leccions pendents de georeferenciació.
+
+El context de la georeferenciació massiva està a cavall de la base de dades de col·leccions i d'Ali-Bey. Les taules de dades, amb gran nombre de registres participen en processos d’exportació i d’importació que tenen Ali-Bey com a punt de referència. De manera similar a l’eina de càlcul de centroides, és possible que la georeferenciació massiva acumuli un conjunt important de dades de georeferenciació inèdites a Ali-Bey. Resulta molt més indicat i eficient, reunir i estructurar aquesta informació per integrar-la al programa en una simple operació.
