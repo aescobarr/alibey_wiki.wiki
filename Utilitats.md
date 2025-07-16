@@ -51,3 +51,107 @@ Cal que el fitxer d'entrada sigui un shapefile comprimit en un zip. Altres consi
 En determinats processos i circumstàncies és recomanable establir procediments de georeferenciació massiva. La necessitat de posar en funcionament procediments altament eficients és ineludible a la vista del nombre de registres de la base de dades de col·leccions pendents de georeferenciació.
 
 El context de la georeferenciació massiva està a cavall de la base de dades de col·leccions i d'Ali-Bey. Les taules de dades, amb gran nombre de registres participen en processos d’exportació i d’importació que tenen Ali-Bey com a punt de referència. De manera similar a l’eina de càlcul de centroides, és possible que la georeferenciació massiva acumuli un conjunt important de dades de georeferenciació inèdites a Ali-Bey. Resulta molt més indicat i eficient, reunir i estructurar aquesta informació per integrar-la al programa en una simple operació.
+
+El procés d'importació de topònims es resumeix en els següents passos:
+
+1. Prenem un fitxer vàlid (veure què entenem per un fitxer vàlid més avall) i el carreguem a Ali-Bey.
+1. Ali-Bey executa una sèrie de comprovacions sobre el fitxer:
+    1. Que l'estructura sigui correcta (nombre de columnes)
+    1. Que els camps tinguin format correcte (les coordenades siguin números, que els camps obligatoris siguin plens, etc).
+1. Si les comprovacions anteriors fallen per algun motiu, s'atura la càrrega i s'emet un informe d'errors. Cal que l'usuari repassi el fitxer i solventi aquests errors.
+1. Si el fitxer és vàlid, es creen els topònims a la base de dades.
+1. Finalment, s'emet un informe de càrrega amb el llistat de topònims que s'han carregat a la base de dades i els seus corresponents enllaços a l'aplicatiu.
+
+### Requeriments del fitxer
+
+Per tal que considerem un fitxer com a vàlid, ha de complir el següent:
+
+Els formats acceptats són:
+- **EXCEL:** Fitxer excel de Microsoft.
+- **CSV:** El fitxer ha de ser un csv vàlid, amb el símbol ';' com a separador de columnes. Es considera que el fitxer té una primera fila amb els noms de columnes, de manera que la primera línia del fitxer no es processa mai. Per evitar problemes amb caràcters especials,el fitxer hauria de tenir codificació UTF-8.
+
+A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Les columnes obligatòries van precedides pel símbol ❌, les opcionals per ✅.
+- ❌**Nom**
+    - Cadena amb el nom del topònim.
+- ❌**Tipus**
+    - Tipus de topònim. Cal indicar un valor present al tesaure de tipus de topònims.
+- ❌**Aquàtic**
+    - Indica si el topònim és aquàtic o terrestre. Es considera aquàtic si en aquest camp hi ha qualsevol dels valors ['true' | 'cert' | 'sí' | 'si' | '1' | 'cierto' | 'verdadero'], terrestre en qualsevol altre cas.
+- ❌**Node superior**
+    - Nom complet del topònim en el qual està contingut el topònim actual. El nom del topònim ha de ser de la forma: [nom] - [país] ([tipus_topònim]) (Aquàtic|Terrestre).
+    - El [nom] pot ser qualsevol cadena de text, per exemple "Calonge de Segarra". No pot estar en blanc.
+    - El [país] és opcional. En aquest camp es pot indicar el nom de qualsevol país, que ha d'estar present al tesaure de Països. Si no, es deixa en blanc.
+    - El [tipus_topònim] és obligatori. En aquest camp es pot indicar qualsevol valor del tesaure de tipus de topònims.
+    - Finalment, cal indicar si el topònim és aquàtic o terrestre.
+>[!NOTE]
+>Aquesta estructura tant concreta dels noms de topònim ens és extremadament útil per identificar per nom un topònim dins de la base de dades, sense necessitat de recòrrer a identificadors numèrics. El nom complet és únic per cada topònim, de manera que ens permet determinar exactament el topònim al que es refereix el nom indicat al fitxer de càrrega. Això permet controlar per exemple que un topònim no s'afegeixi més d'una vegada a la base de dades per accident.
+- ❌**Número de versió**
+    - El número de versió del topònim actual. Ha de ser un nombre enter vàlid.
+- ❌**Qualificador de la versió**
+    - El qualificador de versió del topònim actual. Pot tenir qualsevol valor vàlid del tesaure de Qualificadors de versió.
+- ❌**Versió capturada del recurs**
+    - Nom del recurs de georeferenciació usat en la geolocalització del topònim. Pot tenir com valor qualsevol nom del llistat de Recursos-
+- ✅**Nom del topònim al recurs**
+    - Nom del topònim en el recurs de georeferenciació usat. Pot ser diferent del nom del topònim a Alibey, camp opcional.
+- ✅**Data**
+    - Data de la georeferenciació. Admet un rang ample de formats, però es recomana usar DD/MM/YYYY (p.ex 03/05/2009). Aquest camp és opcional, es deixa en blanc si no s'especifica.
+- ❌**Coordenada x original**
+    - Coordenada x original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+- ❌**Coordenada y original**
+    - Coordenada y original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+- ✅**Altitud profunditat màxima(m)**
+    - Profunditat màxima, en número de metres. Es permeten decimals. Aquest camp no és obligatori.
+- ✅**Altitud profunditat mínima(m)**
+    - Profunditat mínima, en número de metres. Es permeten decimals. Aquest camp no és obligatori.
+- ❌**Incertesa de coordenades(m)**
+    - Incertesa de coordenades en metres al voltant de la coordenada original. Aquest camp només és obligatori. 
+- ❌**Georeferenciador**
+    - Nom del georeferenciador, en la forma [nom cognom].
+- ✅**Observacions**
+    - Observacions del procés de georeferenciació. No obligatori.
+
+### Exemple de càrrega
+
+Tenim un fitxer amb 2 topònims que volem importar. Aquest fitxer és un csv. Iniciem la càrrega amb el botó "Pujar fitxer". El fitxer puja al servidor correctament, i l'aplicatiu ens dóna el següent missatge:
+
+| ![](images/ca/import_site_error_ca.png) | 
+|:--:| 
+| *Error al csv* |
+
+El missatge d'error diu:
+```
+Error general de fitxer:
+* 2,No trobo el qualificador de versió 'una versió' a la columna 6
+```
+
+Aquest error ens informa de que a la línia 2 del fitxer, a la columna del qualificador de versió, hi ha una etiqueta ('una versió') que no es troba a la base de dades. Si li fem un ull al tesaure de qualificadors de versió, veiem efectivament que aquest qualificador no existeix, o sigui que el canviem per un de vàlid al fitxer csv, el desem i tornem a intentar la pujada:
+
+| ![](images/ca/import_site_success_ca.png) | 
+|:--:| 
+| *Èxit important topònims* |
+
+Aquesta vegada la importació ha funcionat correctament, i Ali-Bey ens torna un resum dels resultats de la importació:
+- **Sumari de resultats:** ens informa del número de topònims que s'han creat. A la taula hi ha una entrada de "Topònims que ja existien"; en aquest cas aquest nombre és zero però podria passar que un dels topònims que volem importar ja fos a la base de dades. Això no es considera un error, però s'informa de que ha passat.
+- **Topònims creats:** és un llistat dels topònims que s'han creat, juntament amb un enllaç al topònim acabat de crear dins Ali-Bey.
+- **Descarrega fitxer csv de resum:** és un link que ens permet descarregar un csv amb l'informe d'importació. Aquest fitxer té 3 columnes "Nom topònim", "Enllaç al topònim" i "Afegit o existent?". Les dues primeres columnes són les que ja tenim al llistat en pantalla, mentre que la darrera ens informa de si el topònim s'ha creat de nou o s'ha trobat que ja existia en el moment de la importació.
+
+## Importació de topònims en format Darwin Core
+
+Aquesta eina funciona de manera molt similar a la importació de topònims "bàsica" amb dues diferències importants:
+- El format del fitxer és lleugerament diferent; l'eina importa un fitxer que està composat per columnes de l'estàndard Darwin Core
+- Mentre que la importació bàsica no permet importar geometria, la importació en format Darwin Core sí que ho permet.
+
+Per dur a terme aquest procés, s'ha establert una correspondència entre camps d'Ali-Bey i camps Darwin Core. Aquesta correspondència en alguns casos no és 100% exacta, però és una bona aproximació, i l'estàndard Darwin Core és suficientment flexible com per acomodar sense problemes la informació continguda a Ali-Bey. La correspondència entre camps ja s'ha especificat amb cert detall a les seccions [Topònims - Dades bàsiques](https://github.com/aescobarr/alibey_wiki/wiki/Top%C3%B2nims#dades-b%C3%A0siques) i [Topònims - Versions](https://github.com/aescobarr/alibey_wiki/wiki/Top%C3%B2nims#versions).
+
+A continuació es presenta una taula resum de les correspondències entre camps:
+
+| Camp Ali-Bey | Camp Darwin Core | Comentaris |
+| ------------ | ---------------- | ---------- |
+| Nom del topònim | [locality](https://dwc.tdwg.org/terms/#dwc:locality) | |
+| Geografies superiors | [higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography) | |
+| Versió capturada del recurs | [georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources) | |
+| Coordenada x original | [verbatimLongitude](https://dwc.tdwg.org/terms/#dwc:verbatimLongitude) | |
+| Coordenada y original | [verbatimLatitude](https://dwc.tdwg.org/terms/#dwc:verbatimLatitude) | |
+| Data | [georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate) | |
+| Georeferenciador | [georeferencedBy](https://dwc.tdwg.org/terms/#dwc:georeferencedBy) | |
+| Georeferenciador | [georeferencedBy](https://dwc.tdwg.org/terms/#dwc:georeferencedBy) | |
