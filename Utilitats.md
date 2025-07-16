@@ -145,13 +145,18 @@ Per dur a terme aquest procés, s'ha establert una correspondència entre camps 
 
 A continuació es presenta una taula resum de les correspondències entre camps:
 
-| Camp Ali-Bey | Camp Darwin Core | Comentaris |
-| ------------ | ---------------- | ---------- |
-| Nom del topònim | [locality](https://dwc.tdwg.org/terms/#dwc:locality) | |
-| Geografies superiors | [higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography) | |
-| Versió capturada del recurs | [georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources) | |
-| Coordenada x original | [verbatimLongitude](https://dwc.tdwg.org/terms/#dwc:verbatimLongitude) | |
-| Coordenada y original | [verbatimLatitude](https://dwc.tdwg.org/terms/#dwc:verbatimLatitude) | |
-| Data | [georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate) | |
-| Georeferenciador | [georeferencedBy](https://dwc.tdwg.org/terms/#dwc:georeferencedBy) | |
-| Georeferenciador | [georeferencedBy](https://dwc.tdwg.org/terms/#dwc:georeferencedBy) | |
+| Camp Ali-Bey | Camp Darwin Core | 
+| ------------ | ---------------- |
+| Nom del topònim | [locality](https://dwc.tdwg.org/terms/#dwc:locality) |
+| Geografies superiors | [higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography) |
+| Versió capturada del recurs | [georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources) |
+| Coordenada x original | [verbatimLongitude](https://dwc.tdwg.org/terms/#dwc:verbatimLongitude) |
+| Coordenada y original | [verbatimLatitude](https://dwc.tdwg.org/terms/#dwc:verbatimLatitude) |
+| Data | [georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate) |
+| Georeferenciador | [georeferencedBy](https://dwc.tdwg.org/terms/#dwc:georeferencedBy) |
+| Altitud profunditat màxima | [maximumDepthInMeters](https://dwc.tdwg.org/terms/#dwc:maximumDepthInMeters) |
+| Altitud profunditat mínima | [minimumDepthInMeters](https://dwc.tdwg.org/terms/#dwc:minimumDepthInMeters) |
+| Observacions | [georeferenceRemarks](https://dwc.tdwg.org/terms/#dwc:georeferenceRemarks) |
+| Incertesa de coordenades | [coordinateUncertaintyInMeters](https://dwc.tdwg.org/terms/#dwc:coordinateUncertaintyInMeters) |
+| Geometria del topònim | [footprintWKT](https://dwc.tdwg.org/terms/#dwc:footprintWKT) |
+| Sistema de referència de la geometria | [footprintSRS](https://dwc.tdwg.org/terms/#dwc:footprintSRS) |
