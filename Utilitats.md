@@ -70,6 +70,9 @@ Els formats acceptats són:
 - **EXCEL:** Fitxer excel de Microsoft.
 - **CSV:** El fitxer ha de ser un csv vàlid, amb el símbol ';' com a separador de columnes. Es considera que el fitxer té una primera fila amb els noms de columnes, de manera que la primera línia del fitxer no es processa mai. Per evitar problemes amb caràcters especials,el fitxer hauria de tenir codificació UTF-8.
 
+>[!NOTE]
+>Al nom del fitxer només s’admeten lletres i números, en majúscules i minúscules, i subratllats "_". L’aplicació comprova que el nom sigui correcte. Això es deu a que el fitxer crida serveis web implicats, que presenten problemes amb caràcters especials.
+
 A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Les columnes obligatòries van precedides pel símbol ❌, les opcionals per ✅.
 - ❌**Nom**
     - Cadena amb el nom del topònim.
@@ -109,6 +112,21 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Le
     - Nom del georeferenciador, en la forma [nom cognom].
 - ✅**Observacions**
     - Observacions del procés de georeferenciació. No obligatori.
+
+Els errors o incidències en el fitxer d’importació poden ser diversos:
+- En general s'ha de vigilar que no hi hagi espais en blanc.
+- Noms de països o de nodes superiors erronis o encara inexistents; caldrà revisar-los o crear-los, segons convingui.
+- Valors inexistents en els tesaurus.
+- Nom de georeferenciador s'ha d’escriure de forma natural; p.ex. «Anna Díaz».
+
+Davant la duplicitat de topònims, l'informe d'errors indicarà que hi ha més d'un identificador a la base de dades per a un mateix topònim. Per resoldre aquests conflictes, la manera més idònia és:
+- Copiar el nom del topònim redundant.
+- Obrir el cercador de topònims en una pestanya addicional i fer-hi una cerca pel topònim conflictiu, suposem que es tracta de Formentera.
+- En el cas de Formentera, la cerca retorna:
+    - Formentera - Espanya (illa) (terrestre)
+    - Formentera - Espanya (Consell Insular) (terrestre)
+- Es tracta de triar entre les múltiples opcions, la que interessi. La cadena de text corresponent, per exemple Formentera - Espanya (illa) (terrestre), és la informació a incloure al fitxer CSV d’importació en els registres problemàtics.
+- El darrer pas seria anar al fitxer *.csv i substituir totes les ocurrències de Formentera per Formentera - Espanya (illa) (terrestre) o el que correspongui.
 
 ### Exemple de càrrega
 
@@ -160,3 +178,84 @@ A continuació es presenta una taula resum de les correspondències entre camps:
 | Incertesa de coordenades | [coordinateUncertaintyInMeters](https://dwc.tdwg.org/terms/#dwc:coordinateUncertaintyInMeters) |
 | Geometria del topònim | [footprintWKT](https://dwc.tdwg.org/terms/#dwc:footprintWKT) |
 | Sistema de referència de la geometria | [footprintSRS](https://dwc.tdwg.org/terms/#dwc:footprintSRS) |
+
+### Requeriments del fitxer
+
+La importació en format Darwin Core permet els formats següents:
+- **EXCEL:** Fitxer excel de Microsoft
+- **CSV:** El fitxer ha de ser un csv vàlid, amb el símbol ';' com a separador de columnes. Es considera que el fitxer té una primera fila amb els noms de columnes, de manera que la primera línia del fitxer no es processa mai. Per evitar problemes amb caràcters especials,el fitxer hauria de tenir codificació UTF-8.
+
+A continuació es mostra el llistat de columnes que ha de contenir el fitxer. L'ordre no és important, però sí que és important el nom de la columna. El nom correcte de la columna és el que hi ha entre parèntesi. Les columnes obligatòries van precedides pel símbol ❌, les opcionals per ✅.
+
+- ❌**Nom del topònim** ([locality](https://dwc.tdwg.org/terms/#dwc:locality)).
+    - El nom del topònim ha de ser de la forma: [nom] - [país] ([tipus_topònim]) (Aquàtic|Terrestre).
+    - El [nom] pot ser qualsevol cadena de text, per exemple "Calonge de Segarra". No pot estar en blanc.
+    - El [país] és opcional. En aquest camp es pot indicar el nom de qualsevol país, que ha d'estar present al tesaure de Països. Si no, es deixa en blanc.
+    - El [tipus_topònim] és obligatori. En aquest camp es pot indicar qualsevol valor del tesaure de tipus de topònims.
+    - Finalment, cal indicar si el topònim és aquàtic o terrestre.
+- ❌**Geografies superiors** ([higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography))
+    - Aquest camp és una cadena del llinatge del topònim. És una llista de noms de topònims, separats per el caràcter '|'. El topònim més a la dreta és el topònim immediatament superior al topònim que estem important.
+    - Per exemple, si estem important el topònim "Calonge de Segarra", la cadena seria "Europa - (continent) (Terrestre) | Espanya - Espanya (estat) (Terrestre)  Catalunya - Espanya (comunitat autònoma) (Terrestre) | Lleida - Catalunya (província) (Terrestre) | Urgell - Espanya (comarca) (Terrestre)", indicant que "Calonge de Segarra" es troba a l'Anoia. 
+- ❌**Versió capturada del recurs** ([georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources))
+    - Nom del recurs de georeferenciació usat. Aquest ha d'estar present a la llista de Recursos
+- ❌**Coordenada x original** ([verbatimLongitude](https://dwc.tdwg.org/terms/#dwc:verbatimLongitude))
+    - Coordenada x original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+- ❌**Coordenada y original** ([verbatimLatitude](https://dwc.tdwg.org/terms/#dwc:verbatimLatitude))
+    - Coordenada y original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+- ✅**Data** ([georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate))
+    - Data de la georeferenciació. Admet un rang ample de formats, però es recomana usar DD/MM/YYYY (p.ex 03/05/2009). Si no s'indica el camp es deixa en blanc.
+- ❌**Georeferenciador** ([georeferencedBy](https://dwc.tdwg.org/terms/#dwc:georeferencedBy))
+    - Nom del georeferenciador, en la forma [nom cognom].
+- ✅**Altitud profunditat màxima(m)** ([maximumDepthInMeters](https://dwc.tdwg.org/terms/#dwc:maximumDepthInMeters))
+    - Profunditat màxima, en número de metres. Es permeten decimals. Aquest camp no és obligatori.
+- ✅**Altitud profunditat mínima(m)** ([minimumDepthInMeters](https://dwc.tdwg.org/terms/#dwc:minimumDepthInMeters))
+    - Profunditat mínima, en número de metres. Es permeten decimals. Aquest camp no és obligatori.
+- ✅**Observacions** ([georeferenceRemarks](https://dwc.tdwg.org/terms/#dwc:georeferenceRemarks))
+    - Observacions del procés de georeferenciació. No obligatori.
+- ❌**Incertesa de coordenades(m)** ([coordinateUncertaintyInMeters](https://dwc.tdwg.org/terms/#dwc:coordinateUncertaintyInMeters))
+    - Incertesa de coordenades en metres al voltant de la coordenada original. Aquest camp només és obligatori si la geometria és un punt. En cas contrari, es calcula a partir del radi d'incertesa de la geometria del topònim. 
+- ❌**Geometria del topònim** ([footprintWKT](https://dwc.tdwg.org/terms/#dwc:footprintWKT))
+    - Geometria en format WKT (well known text) del topònim. Aquesta geometria s'usarà per calcular el centroide del topònim i l'incertesa de coordenades. 
+- ❌**Sistema de referència de la geometria** ([footprintSRS](https://dwc.tdwg.org/terms/#dwc:footprintSRS))
+    - Identificador amb el codi EPSG del sistema de referència (per exemple, "epsg:4326")
+
+El procés de càrrega és idèntic al cas d'importació de Topònims en format CSV.
+
+<a name="grafiques" />
+
+## Gràfiques
+
+En aquest apartat s'agrupen una sèrie de visualitzacions en format de gràfica de les dades d'Ali-Bey. Les visualitzacions disponibles són les següents:
+- **Número de topònims per georeferenciador:** gràfica de barres ordenada de més a menys, amb el nombre de topònims introduït a l'aplicatiu per cadascun dels usuaris.
+- **Número de topònims per tipus:** recompte de número de topònims per tipus de topònim, segons les categories del Tesaure de tipus de topònim.
+- **Número de topònims per aquàtic/terrestre:** distribució de número de topònims marcats com aquàtics o terrestres.
+- **Número de recursos georeferenciació per tipus:** recompte de número de recursos per tipus de recurs, segons les categories del Tesaure de tipus de recurs.
+- **Número de topònims per estat:** al tesaure de Tipus de topònims existeix una categoria 'estat'. Aquesta gràfica mostra el número de topònims que estan continguts dins de cadascun dels topònims etiquetats com a tipus "estat".
+- **Estats:** aquesta és una visualització interactiva que permet navegar un arbre d'estats. Cada node de l'arbre conté el nom de l'estat, i a la cantonada superior dret un requadre que conté el número de topònims al pis immediatament inferior (els topònims que ténen com a node superior el topònim actual). Si el requadre amb número de topònims no hi és, l'estat no conté més topònims. Si fem clic en una caixa qualsevol, aquesta s'expandeix i ens mostra el contingut. 
+
+## Edició menú utilitats
+
+Tota la part que hi ha per sota de l'item de menú Utilitats -> Edició menú utilitats és configurable. És un llistat d'enllaços a webs externes, que es poden afegir eliminar i modificar.
+
+El menú d'utilitats té estructura de taula, i la interfície d'edició és una taula editable:
+
+| ![](images/ca/util_menu_edit_ca.png) | 
+|:--:| 
+| *Edició del menú d'utilitats* |
+
+Si cliquem en qualsevol cel·la de la taula, podem escriure o modificar-ne els valors. Els canvis que fem sobre la taula no es fan efectius fins que no fem clic al botó "Desar taula". Addicionalment, podem afegir noves entrades a la taula, o eliminar entrades existents. 
+
+Hi ha vàries seccions que cal comentar:
+- **Idioma:** El menú d'utilitats està personalitzat per cadascun dels idiomes de l'aplicació; això vol dir que potencialment el menú en castellà pot ser diferent del menú en anglès o català. Aquesta etiqueta ens informa simplement de l'idioma en el que estem treballant actualment (i que podem canviar) des del selector de menú de l'idioma.
+- **Botonera de controls:** 
+    - **Afegir fila:** Afegeix una fila en blanc a la taula, que es pot editar.
+    - **Desar taula:** Els canvis a la taula no es faran efectius fins que no fem clic a "Desar taula". El moment en què desem, els canvis es persisteixen. 
+    - **Desfer canvis:** Si cliquem aquest botó, tornarem la taula a l'estat en què estava el darrer cop que vam clicar "Desar taula". Tots els canvis que haguem fet però no haguem desat es perdran.
+
+Cadascuna de les files de la taula ténen les columnes següents:
+- **Ordre:** L'ordre de l'item a la taula. Això ens permet controlar l'ordre en què apareixen els items al menú, on apareixen ordenats per aquesta columna. Quan afegim una nova fila aquesta s'inicialitza automàticament al valor més alt d'ordre però aquest camp es pot editar.
+- **Separador?:** Aquest és un camp sí(✅)/no(❌); si cliquem a sobre el camp canviem l'estat. Si el camp val "sí", la fila és un separador. Això vol dir que s'ignoren totes les columnes i al menú es dibuixa un separador, una línia horitzontal. Aquests separadors permeten ordenar el menú en seccions.
+- **Text de l'item de menú:** El text que apareixerà al menú
+- **Enllaç:** URL amb l'adreça a la que ens porta l'item de menú quan hi cliquem.
+- **Obrir en finestra exterior:** Aquest és un camp sí(✅)/no(❌); si cliquem a sobre el camp canviem l'estat. Si el camp val "sí", quan cliquem a l'item corresponent al menú se'ns obrirà una nova pestanya del navegador. Si val "no", sortirem d'Ali-Bey i anirem a la pàgina apuntada per l'enllaç a la mateixa finestra.
+- **Botó eliminar fila:** Aquest botó elimina la fila actual en clicar. Altre cop, aquest canvi no es fa efectiu fins que no fem clic a "Desar taula"
