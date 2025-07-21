@@ -34,3 +34,17 @@ Les seccions de la interfície són les següents:
     | ![](images/confirm_delete_tesaure.png) | 
     |:--:| 
     | *Confirmació esborrat tesaure* |
+
+## Llista de tesaures
+
+La llista completa de tesaures amb la seva descripció és la següent:
+- **Autors:** autors, personals o institucionals, dels recursos cartogràfics; la sintaxi és simple i ratifica la forma en què es presenti el nom de l’autor en el propi recurs cartogràfic.
+- **Organitzacions:** institucions a les quals pertanyen les persones que editen continguts de Georef. Els topònims queden assignats a l’organització de pertinença de qui hagi afegit l’última versió.
+- **Països:** vocabulari inicialment importat per descriure topònims, però que admet modificacions amb les tres funcions d’editar.
+- **Paraules clau:** vocabulari en desenvolupament per descriure recursos cartogràfics; sintaxi simple perquè es tracta de conceptes molt clars.
+- **Protocols de georeferenciació:** llistat de protocols usats habitualment per descriure un mètode de georeferenciació.
+- **Qualificadors de versió:** vocabulari en desenvolupament per descriure versions de topònims; sintaxi simple perquè es tracta de conceptes molt clars.
+- **Tipus de contingut:** vocabulari per classificar recursos cartogràfics.
+- **Tipus de suport:** vocabulari per descriure com es presenten els recursos cartogràfics.
+- **Tipus de topònim:** vocabulari que assenyala el nivell administratiu territorial d’un topònim.
+- **Tipus unitats:** vocabulari amb les categories d’unitats en què els recursos cartogràfics proporcionen les coordenades dels topònims.

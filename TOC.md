@@ -1,6 +1,0 @@
-1. <a href="#utilitats">Utilitats</a>
-1. <a href="#tesaures">Tesaures</a>
-1. <a href="#capes">Capes de georeferenciació</a>
-1. <a href="#ajut">Ajuda</a>
-1. <a href="#perfil">Gestió del perfil de l'usuari</a>
-1. <a href="#usuaris">Gestió d'usuaris</a>
