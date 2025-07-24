@@ -82,7 +82,7 @@ La interfície d'afegir nou usuari té 2 parts, Dades de l'usuari i permisos. La
 A la secció de permisos es defineix què podrà i que no podrà fer dins l'aplicatiu l'usuari.
 
 - Permisos:
-    - **Administració:** Aquest permís permet que l'usuari pugui modificar (afegir, editar, esborrar) altres usuaris, incloent permisos. Es recomana concedir aquest permís amb precaució.
+    - **Administració:** Aquest permís permet que l'usuari pugui modificar (afegir, editar, esborrar) altres usuaris, incloent permisos. **Es recomana concedir aquest permís amb precaució.**
     - **Edició de filtres:** Un usuari amb aquest permís pot carregar i modificar filtres complexos de topònims i recursos.
     - **Edició de tesaures:** Permet editar (afegir, editar i eliminar) tesaures, incloent les descripcions d'aquests.
     - **Edició de recurs cartogràfic:** Permet editar recursos (afegir, editar i eliminar).
