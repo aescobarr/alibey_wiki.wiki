@@ -186,11 +186,11 @@ Conté dos botons essencials que es repeteixen al final de la pàgina:
 | *Dades bàsiques del topònim* |
 
 Els camps d'informació són els següents:
-- Nom: cadena de text amb el nom del topònim a la base de dades de col·leccions. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:locality](https://dwc.tdwg.org/terms/#dwc:locality) de l'estàndard Darwin Core.
-- Tipus: categoria administrativa o d’accident geogràfic del topònim segons un desplegable associat al tesaurus Tipus topònim d'Ali-Bey. Camp OBLIGAT.
-- Aquàtic?: marcar sí o no. Per aquàtic s’entén l’àrea d’aigua dolça (de suficient entitat) o salada que és contigua a un topònim terrestre; per exemple quan es parla d’un gran llac o del mar davant d’un municipi. No confondre amb una versió del topònim, ja que en realitat el topònim terrestre i l’aquàtic són espais geogràfics diferents.
-- Sinònims: llista de noms equivalents del topònim actual.
-- Topònim pare: aquest camp actua d’organitzador de la presentació en Arbre dels topònims ja que crea els enllaços entre nodes i derivats. Indica el topònim que "conté" el topònim actual; per exemple per a un Municipi, en aquest control es seleccionaria la Comarca que conté aquest municipi. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography) de l'estàndard Darwin Core.
+- **Nom:** cadena de text amb el nom del topònim a la base de dades de col·leccions. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:locality](https://dwc.tdwg.org/terms/#dwc:locality) de l'estàndard Darwin Core.
+- **Tipus:** categoria administrativa o d’accident geogràfic del topònim segons un desplegable associat al tesaurus Tipus topònim d'Ali-Bey. Camp OBLIGAT.
+- **Aquàtic?:** marcar sí o no. Per aquàtic s’entén l’àrea d’aigua dolça (de suficient entitat) o salada que és contigua a un topònim terrestre; per exemple quan es parla d’un gran llac o del mar davant d’un municipi. No confondre amb una versió del topònim, ja que en realitat el topònim terrestre i l’aquàtic són espais geogràfics diferents.
+- **Sinònims:** llista de noms equivalents del topònim actual.
+- **Topònim pare:** aquest camp actua d’organitzador de la presentació en Arbre dels topònims ja que crea els enllaços entre nodes i derivats. Indica el topònim que "conté" el topònim actual; per exemple per a un Municipi, en aquest control es seleccionaria la Comarca que conté aquest municipi. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography) de l'estàndard Darwin Core.
 
 El control de Topònim pare és una mica complex i requereix una mica d'informació addicional. Hi ha dues maneres possibles de seleccionar el topònim superior:
 - Navegar manualment per l'arbre de topònims i seleccionar el topònim clicant a la casella de selecció
@@ -217,9 +217,9 @@ Quan hem acabat d'afegir les dades bàsiques, ens apareix el formulari de versio
 Les versions poden obeir a diverses raons. Una discriminació notable entre versions o categories d’un mateix topònim podria ser la referida a l’àmbit marí o terrestre, quan això és possible. Tanmateix aquesta divisió en realitat representa dos àmbits geogràfics diferents, per la qual cosa ja està previst que un sol qualificador (terrestre/aquàtic) sigui suficient per distingir les dues àrees d’un mateix topònim. Aquests dos àmbits es resolen a Ali-Bey mitjançant dues fitxes separades.
 
 Per a una mateixa fitxa de topònim, l’existència de versions pot respondre a:
-- A una diversitat de recursos cartogràfics externs emprats per estimar la georeferenciació d’un mateix topònim o perquè s’ha calculat segons les eines disponibles en cada moment i per tant s’obtenen versions millorades.
-- Variacions històriques en la superfície assignada al topònim habitualment per raons polítiques i administratives o bèl·liques.
-- Consideracions particulars pròpies de localitats difuses que s’hagin descrit per part de més d’un autor i que suposin extensions entitats cartogràfiques amb diferències relatives.
+- A una **diversitat de recursos cartogràfics** externs emprats per estimar la georeferenciació d’un mateix topònim o perquè s’ha calculat segons les eines disponibles en cada moment i per tant s’obtenen versions millorades.
+- **Variacions històriques** en la superfície assignada al topònim habitualment per raons polítiques i administratives o bèl·liques.
+- **Consideracions particulars** pròpies de localitats difuses que s’hagin descrit per part de més d’un autor i que suposin extensions entitats cartogràfiques amb diferències relatives.
 
 Els camps d'informació de la versió són els següents:
 - **Número versió:** identificador numèric de la versió que s’assigna manualment de forma que s’espera que sigui correlativa, començant per el número 1. El codi de la versió té valor per a la gestió de la base de dades de topònims georeferenciats. Camp OBLIGAT.
@@ -241,7 +241,7 @@ Els camps llistats a continuació són els camps que temàticament fan referènc
 
 ### Geometria de versions
 
-El mapa mostra la cartografia de la versió del topònim. En vermell es mostra una geometria de prova digitalitzada, en aquest cas un polígon. El cercle blau representa el cercle mínim contenidor [Smallest Enclosing Circle](https://en.wikipedia.org/wiki/Smallest-circle_problem) (TODO: Detalls càlcul centroide ), mentre que el marcador de punt ens indica la ubicació del centroide.
+El mapa mostra la cartografia de la versió del topònim. En vermell es mostra una geometria de prova digitalitzada, en aquest cas un polígon. El cercle blau representa el cercle mínim contenidor [Smallest Enclosing Circle](https://en.wikipedia.org/wiki/Smallest-circle_problem), mentre que el marcador de punt ens indica la ubicació del centroide. Per més detall sobre el càlcul de centroides, veieu la secció [Càlcul d'incertesa de coordenades](https://github.com/aescobarr/alibey_wiki/wiki/Top%C3%B2nims#c%C3%A0lcul-dincertesa-de-coordenades).
 
 | ![](images/site_version_map.png) | 
 |:--:| 
@@ -258,7 +258,7 @@ Hi ha 2 vies possibles per incorporar aquesta informació:
 
 #### Digitalització manual
 
-La digitalització manual permet 3 tipus de geometries: punts, línies i polígons. En el cas de línies i polígons, la incertesa de coordenades es deriva de la pròpia geometria a partir del càlcul del Cercle Mínim Contenidor(TODO: Referència). En el cas de punts, s'ha d'especificar la incertesa manualment.
+La digitalització manual permet 3 tipus de geometries: punts, línies i polígons. En el cas de línies i polígons, la incertesa de coordenades es deriva de la pròpia geometria a partir del càlcul del Cercle Mínim Contenidor(veure [Càlcul d'incertesa de coordenades](https://github.com/aescobarr/alibey_wiki/wiki/Top%C3%B2nims#c%C3%A0lcul-dincertesa-de-coordenades)). En el cas de punts, s'ha d'especificar la incertesa manualment.
 
 #### Punts
 
