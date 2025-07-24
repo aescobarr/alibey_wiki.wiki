@@ -92,8 +92,8 @@ documentat a Ali-Bey en base al recurs que es descriu a la fitxa.
 ### Capçalera
 
 Conté dos botons, que estan replicats al final de la pàgina per millorar-ne l'accessibilitat:
-- Tornar al llistat: Torna al llistat de recursos sense aplicar canvis.
-- Desar: Desa els canvis sobre la fitxa en el seu estat actual.
+- **Tornar al llistat:** Torna al llistat de recursos sense aplicar canvis.
+- **Desar:** Desa els canvis sobre la fitxa en el seu estat actual.
 
 ### Dades bàsiques
 
@@ -117,7 +117,7 @@ Al peu del mapa es mostra un camp d'informació anomenat 'Versions de topònims 
 |:--:| 
 | *Versions de topònims basats en el recurs* |
 
-Cadascun dels elements de la llista és un enllaç al topònim corresponent.
+Cadascun dels elements de la llista és un enllaç al topònim corresponent. Aquesta llista es mostra abreujada; si al final de la llista apareix un botó "..." això vol dir que hi ha topònims que no s'estan ensenyant per motius d'espai. Si fem clic al botó s'obrirà un diàleg amb la llista completa.
 
 ### Toponímia
 
@@ -130,7 +130,7 @@ Conté els camps:
 Aquest apartat reuneix la informació indispensable per garantir la coherència de dades entre diverses fonts (recursos) d’informació.
 
 Dos camps de dades:
-- **Sistema de referència:** datum i projecció seleccionats a partir d’un desplegable; el web (Georepository)[https://epsg.org/home.html] proporciona informació de tots els sistemes de referència.
+- **Sistema de referència:** datum i projecció seleccionats a partir d’un desplegable; el web [Georepository](https://epsg.org/home.html) proporciona informació de tots els sistemes de referència.
 - **Unitats:** les unitats se seleccionen també des d’un desplegable que comunica amb un tesaurus controlat pel mateix GeoRef.
 
 ### Recursos WMS
@@ -184,7 +184,7 @@ També permet esborrar filtres amb el botó "Esborrar". L’única funció possi
 ## Càrrega de capes WMS pròpies
 
 Amb un sentit semblant al d’associar capes WMS externes a l’inventari de recursos, també es poden carregar capes shape SHP (comprimides en ZIP) i
-ràsters TIFF al servidor de cartografia locals i mostrar-les a l'aplicació. Ali-Bey disposa d'una instància de (Geoserver)[https://geoserver.org/], que pot servir cartografia seguint l'estàndard WMS. Podem aprofitar aquest servidor per carregar-hi capes de cartografia, i servir-les via WMS el que permet visualitzar-les com capes transparents en molts components de cartografia.
+ràsters TIFF al servidor de cartografia locals i mostrar-les a l'aplicació. Ali-Bey disposa d'una instància de [Geoserver](https://geoserver.org/), que pot servir cartografia seguint l'estàndard WMS. Podem aprofitar aquest servidor per carregar-hi capes de cartografia, i servir-les via WMS el que permet visualitzar-les com capes transparents en molts components de cartografia.
 
 | ![](images/ca/custom_wms_layers_ca.png) | 
 |:--:| 
