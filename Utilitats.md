@@ -20,11 +20,11 @@ Aquesta és una de les utilitats primàries d'Ali-Bey; trobar a partir del nom d
 Escrivint un mínim de tres caràcters al camp «Cerca», l’aplicació retorna un desplegable amb tots els topònims que continguin els tres caràcters en qualsevol posició (principi, final o al mig). A mesura que s’afegeixen caràcters consecutius la llista desplegada es va restringint d’acord amb les noves condicions de filtre. Els topònims que poden tenir modalitat terrestre i aquàtica es presenten diferenciats. Quan es clica sobre un dels topònims del llistat la pantalla proporciona les dades de georeferenciació.
 
 Els resultats subministren la informació següent:
-- Topònim: Nom complet del topònim. 
-- Coordenada Y centroide (Lat): Coordenada Y del centroide calculat, en graus decimals.
-- Coordenada X centroide (Lon): Coordenada X del centroide calculat, en graus decimals.
-- Incertesa de coordenades (m): Incertesa calculada del centroide, en metres.
-- Incertesa calculadora georeferenciació (m): Incertesa calculada mitjançant la [calculadora de georeferenciació](https://www.gbif.org/tool/81315/georeferencing-calculator), si està disponible.
+- **Topònim:** Nom complet del topònim. 
+- **Coordenada Y centroide (Lat):** Coordenada Y del centroide calculat, en graus decimals.
+- **Coordenada X centroide (Lon):** Coordenada X del centroide calculat, en graus decimals.
+- **Incertesa de coordenades (m):** Incertesa calculada del centroide, en metres.
+- **Incertesa calculadora georeferenciació (m):** Incertesa calculada mitjançant la [calculadora de georeferenciació](https://www.gbif.org/tool/81315/georeferencing-calculator), si està disponible.
 
 Els camps de coordenades i incertesa són camps que es calculen automàticament. Per una descripció en detall del procés de càlcul, veure [Càlcul d'incertesa de coordenades](https://github.com/aescobarr/alibey_wiki/wiki/Top%C3%B2nims#c%C3%A0lcul-dincertesa-de-coordenades).
 
@@ -87,7 +87,7 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Le
     - El [tipus_topònim] és obligatori. En aquest camp es pot indicar qualsevol valor del tesaure de tipus de topònims.
     - Finalment, cal indicar si el topònim és aquàtic o terrestre.
 >[!NOTE]
->Aquesta estructura tant concreta dels noms de topònim ens és extremadament útil per identificar per nom un topònim dins de la base de dades, sense necessitat de recòrrer a identificadors numèrics. El nom complet és únic per cada topònim, de manera que ens permet determinar exactament el topònim al que es refereix el nom indicat al fitxer de càrrega. Això permet controlar per exemple que un topònim no s'afegeixi més d'una vegada a la base de dades per accident.
+>Aquesta estructura tant concreta **[nom] - [país] ([tipus_topònim]) (Aquàtic|Terrestre)** dels noms de topònim ens és extremadament útil per identificar per nom un topònim dins de la base de dades, sense necessitat de recòrrer a identificadors numèrics. El nom complet és únic per cada topònim, de manera que ens permet determinar exactament el topònim al que es refereix el nom indicat al fitxer de càrrega. Això permet controlar per exemple que un topònim no s'afegeixi més d'una vegada a la base de dades per accident.
 - ❌**Número de versió**
     - El número de versió del topònim actual. Ha de ser un nombre enter vàlid.
 - ❌**Qualificador de la versió**
@@ -215,7 +215,7 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. L'
 - ❌**Incertesa de coordenades(m)** ([coordinateUncertaintyInMeters](https://dwc.tdwg.org/terms/#dwc:coordinateUncertaintyInMeters))
     - Incertesa de coordenades en metres al voltant de la coordenada original. Aquest camp només és obligatori si la geometria és un punt. En cas contrari, es calcula a partir del radi d'incertesa de la geometria del topònim. 
 - ❌**Geometria del topònim** ([footprintWKT](https://dwc.tdwg.org/terms/#dwc:footprintWKT))
-    - Geometria en format WKT (well known text) del topònim. Aquesta geometria s'usarà per calcular el centroide del topònim i l'incertesa de coordenades. 
+    - Geometria en format [WKT](https://es.wikipedia.org/wiki/Well_Known_Text) (well known text) del topònim. Aquesta geometria s'usarà per calcular el centroide del topònim i l'incertesa de coordenades. 
 - ❌**Sistema de referència de la geometria** ([footprintSRS](https://dwc.tdwg.org/terms/#dwc:footprintSRS))
     - Identificador amb el codi EPSG del sistema de referència (per exemple, "epsg:4326")
 
