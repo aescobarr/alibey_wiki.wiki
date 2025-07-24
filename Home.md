@@ -18,9 +18,9 @@ La cartografia està present en gairebé tots els àmbits d’activitat del [Mus
 Un projecte especialment actiu en museus d'història natural és la georeferenciació retrospectiva de les mostres de col·leccions. La immensa majoria de mostres són anteriors a la generalització del posicionament per satèl·lit i tenen assignada una referència del lloc de recol·lecció basada en les dades textuals de les etiquetes. Convertir topònims i descripcions de posicionament respecte topònims en un punt de coordenades sobre un mapa és l’acció de qualitat que definim com a georeferenciació.
 
 Desar la traça d’aquestes estimacions de georeferenciació permet:
-* la reutilització posterior de les dades per augmentar l’eficiència de la georeferenciació.
-* garanteix la coherència entre si de les dades de localització de les mostres de col·leccions.
-* eventualment permet revisar la qualitat de la pròpia georeferenciació.
+* la **reutilització** posterior de les dades per augmentar l’eficiència de la georeferenciació.
+* **garanteix la coherència** entre si de les dades de localització de les mostres de col·leccions.
+* eventualment **permet revisar** la qualitat de la pròpia georeferenciació.
 
 La georeferenciació de col·leccions és un projecte capital a Ali-Bey.
 
@@ -40,13 +40,13 @@ L'aplicatiu disposa d'una API desenvolupada en [Node.js](https://nodejs.org/en) 
 
 Els components de mapes de l'aplicatiu estan desenvolupats amb [Leaflet.js](https://leafletjs.com/). 
 
-El codi d'Ali-Bey té una llicència [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html), i es pot consultar al seu corresponent repositori de GitHub, juntament amb les instruccions per executar el programari.
+El codi d'Ali-Bey té una llicència [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html), i es pot consultar al seu corresponent [repositori de GitHub](https://github.com/aescobarr/alibey_docker), juntament amb les instruccions per executar el programari.
 
 <a name="estructura" />
 
 ### Interfície i estructura de l'aplicació
 
-Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'hi pot accedir previ registre amb nom d'usuari i clau de pas. A la llista de més avall es mostra el símbol ✅ a les seccions públiques, i ❌ per les privades. Si s'intenta accedir a qualsevol pàgina privada sense estar identificat, l'aplicació mostrarà la finestra d'autenticació abans d'anar a la pàgina.
+Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'hi pot accedir previ registre amb nom d'usuari i clau de pas. A la llista de més avall es mostra el símbol ✅ a les seccions públiques, i ❌ per les privades. Si s'intenta accedir a qualsevol pàgina privada sense estar identificat, l'aplicació mostrarà la finestra d'autenticació abans de permetre anar a la pàgina.
 
 | ![](images/ca/navbar.png) | 
 |:--:| 

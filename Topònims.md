@@ -27,7 +27,7 @@ Accedim a les funcionalitats de topònims a través del menú -> Topònims. Teni
 | *Elements del menú de topònims* |
 
 
-- **Llistat:** el llistat de topònims es composa d'un llistat tabular, a més d'un mapa que mostra la geometria associada als topònims.
+- **Llistat:** el llistat de topònims es composa d'un llistat tabular, a més d'un mapa que mostra la geometria associada a les darreres versions dels topònims.
 - **Afegir nou topònim:** Accés directe a donar d'alta un nou topònim a la base de dades.
 - **Arbre:** representació jeràrquica del llistat de topònims. 
 - **Llistat de filtres de topònims:** l'eina de llistat de topònims disposa d'un filtre que permet desar les configuracions del filtre. Aquest llistat de filtres es pot consultar en aquesta secció.
@@ -72,8 +72,7 @@ Aquest llistat d'icones permet fer una exportació de la vista actual de la taul
 
 ### 2. Filtre d'organització
 
-Les fitxes de topònims queden assignades a organitzacions. En crear un usuari, es demana l’organització a la qual pertany. Les organitzacions es poden donar d'alta
-com un tesaurus més de l'aplicació. En conseqüència cada usuari pot gestionar els topònims en què hagi creat una versió. Quan un topònim es dona d'alta, queda assignat a l’organització a la qual pertany l'usuari que va entrar la darrera versió del topònim.
+Les fitxes de topònims queden assignades a organitzacions. En crear un usuari, es demana l’organització a la qual pertany (veure [Gestió d'usuaris](https://github.com/aescobarr/alibey_wiki/wiki/Gesti%C3%B3-Usuaris#afegir-nou-usuari)). Les organitzacions es poden donar d'alta com un tesaurus més de l'aplicació. En conseqüència cada usuari pot gestionar els topònims en què hagi creat una versió. Quan un topònim es dona d'alta, queda assignat a l’organització a la qual pertany l'usuari que va entrar la darrera versió del topònim.
 
 Aquest botó permet filtrar de manera ràpida els topònims que han incorporat usuaris que pertanyen a la organització que posa al text del botó, o eliminar el filtre amb el botó "Tots". Això està pensat per facilitar que els usuaris treballin amb subconjunts de topònims, i permet organitzar-los en grups de treball.
 
@@ -87,12 +86,12 @@ Aquest botó permet filtrar de manera ràpida els topònims que han incorporat u
 El filtre de topònims permet crear filtres sobre el llistat de topònims mitjançant expressions lògiques. Aquests filtres poden ser relativament complexos, i per aquest motiu es poden desar i recuperar posteriorment.
 
 >[!NOTE] 
->Els filtres aplicats es manifesten tant a la vista tabular, com al mapa. El mapa només mostrarà la geometria associada a les darreres versions dels >topònims que >compleixen les condicions de filtre.
+>Els filtres aplicats es manifesten tant a la vista tabular, com al mapa. El mapa només mostrarà la geometria associada a les darreres versions dels topònims que compleixen les condicions de filtre.
 
 - Quan es clica el botó ![](images/ca/add_condition_site_filter_ca.png), s'afegeix una condició en blanc a la llista de condicions. 
 - Per eliminar una condició, simplement fem clic al botó ![](images/ca/delete_condition_site_filter_ca.png) de la llista de condicions. 
 - Quan tenim un filtre construit, fem ![](images/ca/apply_filter_site_ca.png) per aplicar-lo. 
-- Per elminar el filtre, cliquem a ![](images/ca/clear_filter_site_ca.png).
+- Per resetejar el filtre i deixar-lo net (eliminem totes les condicions), cliquem a ![](images/ca/clear_filter_site_ca.png).
 
 | ![](images/ca/filtre_sites.png) | 
 |:--:| 
@@ -106,7 +105,7 @@ A la primera condició que afegim, aquesta columna està en blanc. Serveix per c
 
 #### NOT
 
-Aquesta columna permet negar la condició. Si s'activa, la condició actual s'inverteix.
+Aquesta columna permet negar la condició. Si s'activa, la condició actual s'inverteix. Per exemple, si tenim una condició geogràfica definida, i la neguem, la condició passa de ser "topònims dins del polígon digitalitzat" a "topònims NOT a dins del polígon digitalitzat", o dit d'una manera més senzilla, "topònims fora del polígon digitalitzat".
 
 #### Condició i Valor
 
@@ -122,7 +121,7 @@ La llista de condicions (i valors de les mateixes) per les quals podem aplicar u
 
 #### Filtres geogràfics
 
-Si es tria una condició de Filtre geogràfic, el filtre inspecciona el mapa per trobar la geometria definida per l'usuari i aplicar el filtre. Hi ha dues maneres possibles d'aplicar aquest filtre:
+Si es tria una condició de Filtre geogràfic, el filtre inspecciona el mapa per trobar la geometria definida per l'usuari i torna tots els topònims continguts dins del polígon del filtre. Hi ha dues maneres possibles d'aplicar aquest filtre:
 
 - Digitalitzar manualment una geometria sobre el mapa usant les eines d'edició:
     Per digitalitzar manualment sobre el mapa, fem servir els controls que hi ha a la part esquerra del mapa:
