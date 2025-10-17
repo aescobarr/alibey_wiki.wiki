@@ -65,7 +65,7 @@ Aquest llistat d'icones permet fer una exportació de la vista actual de la taul
 1. ![](images/xls16x16.png) Excel
 1. ![](images/csv_text.png) CSV
 1. ![](images/pdf16x16.png) PDF
-1. ![](images/gbif-dot-org-green-logo.png) Darwin Core (CSV)
+1. ![](images/dwc16x16.png) Darwin Core (CSV)
 
 >[!NOTE]
 >Cal tenir present que la importació es farà a partir dels topònims actualment filtrats. Si no hi ha cap filtre aplicat, la exportació pot portar una estona!
@@ -285,10 +285,9 @@ La digitalització manual de línies i polígons és aproximada, però Ali-Bey p
 
 Un cop estem situats a la zona desitjada, ens interessa tenir referències al mapa que ens ajudin a delimitar el topònim de la manera més acurada possible. Per aquest propòsit, podem usar el control de capes ![](images/map_layer_control.png). Les capes de referència disponibles són:
 - **Open Street Map:** És una capa de carrers, amb certa informació topogràfica.
-- **Bing Maps Aerial:** Ortofotos del servei Bing de Microsoft. Té prou resolució com per aïllar elements de manera visual sobre el terreny.
-- **Bing Maps Aerial+Roads:** És la mateixa capa d'ortofotos, amb informació addicional sobre vies de comunicació.
-- **Bing Maps Roads:** Capa de vies de comunicació, sense ortofotos.
-- **Bing Maps Roads Dark:** Capa de vies de comunicació, sense ortofotos i amb una paleta fosca d'alt contrast.
+- **ESRI Maps World:** Ortofotos d'ESRI Maps. Té prou resolució com per aïllar elements de manera visual sobre el terreny.
+- **ESRI Maps Topographic:** Capa topogràfica d'ESRI Maps.
+- **ESRI Maps Terrain:** Capa d'elevacions d'ESRI Maps.
 
 Per iniciar la digitalització, fem clic a la icona apropiada. 
 - ![](images/edit_line.png) per línies
