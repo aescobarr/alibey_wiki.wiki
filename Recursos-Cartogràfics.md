@@ -29,7 +29,7 @@ En aquest apartat trobem eines per editar i cercar recursos orientats a la geore
 |:--:| 
 | *Pantalla principal de la llista de recursos* |
 
-La pantalla de recursos mostra per defecte la capa de Límits digitalitzats de recursos. Cadascun dels polígons en verd es correspon amb recursos que ténen un àmbit espacial limitat i definible mitjançant un límit cartogràfic. Si fem clic al botó de la part superior dreta ![](images/hamburger.png) es desplegarà la llista tabular de recursos. 
+La pantalla de recursos mostra per defecte la capa de Límits digitalitzats de recursos. Cadascun dels polígons en verd es correspon amb recursos que tenen un àmbit espacial limitat i definible mitjançant un límit cartogràfic. Si fem clic al botó de la part superior dreta ![](images/hamburger.png) es desplegarà la llista tabular de recursos. 
 
 | ![](images/resource_list_tabular.png) | 
 |:--:| 
@@ -66,11 +66,11 @@ El filtre de recursos funciona de manera anàloga al [filtre de topònims](https
 Aquesta taula mostra el llistat de recursos cartogràfics que compleixen les condicions de filtre actual, o tots si no hi ha filtre aplicat. La taula està paginada, i mostra pàgines amb 25 recursos per pàgina. A sobre la taula tenim una etiqueta que ens informa sobre els registres que estem mostrant, i el total de registres.
 
 Els controls de la taula ens permeten realitzar les accions següents:
-- ![](images/ca/add_site_ca.png) Ens permet afegir un nou recurs
+- ![](images/ca/add_site_ca.png) Ens permet afegir un nou recurs.
 - ![](images/search_box.png) Ens permet fer una cerca ràpida sobre els recursos de la taula. 
 - ![](images/ca/table_site_pagination_ca.png) Controls de paginació de la taula. Ens permeten desplaçar-nos pels registres, saltar a pàgines arbitràries o avançar i retrocedir per les pàgines.
 - Els botons al costat de cada registre de recurs ens permeten:
-    - ![](images/edit_button.png) Editar un recurs
+    - ![](images/edit_button.png) Editar un recurs.
 
 >[!NOTE] El control de cerca no és un filtre, sinò que és una eina de cerca ràpida. El filtre típicament torna un conjunt de recursos, mentre que la cerca acostuma a tornar-ne un. Donat que no és un filtre, si exportem recursos a Excel, CSV ò PDF aquesta cerca s'ignora.
 
@@ -81,8 +81,7 @@ Els controls de la taula ens permeten realitzar les accions següents:
 Si fem clic en aquest control, podem donar d'alta un nou recurs de georeferenciació. La fitxa del recurs està dividida en vàries seccions:
 - **Capçalera:** per desar canvis i tornar al llistat (igual que al peu de la fitxa).
 - **Dades bàsiques:** la informació descriptiva i d’autoria del recurs.
-- **Mapa:** visualització dels topònims (o versions de topònims) que s’han
-documentat a Ali-Bey en base al recurs que es descriu a la fitxa.
+- **Mapa:** visualització dels topònims (o versions de topònims) que s’han documentat a Ali-Bey en base al recurs que es descriu a la fitxa.
 - **Toponímia:** indicacions per localitzar la font d’informació original.
 - **Sistema de referència:** datum i projecció del recurs.
 - **Recursos WMS:** gestió de capes associades al recurs.
@@ -98,7 +97,7 @@ Conté dos botons, que estan replicats al final de la pàgina per millorar-ne l'
 ### Dades bàsiques
 
 Els camps d'informació de les dades bàsiques són els següents:
-- **Nom:** indicació literal de com es coneix el recurs en la seva forma més completa i oficial. No es pot deixar en blanc.
+- **Nom:** indicació literal de com es coneix el recurs en la seva forma més completa i oficial. Camp OBLIGAT.
 - **Acrònim:** text normalment en majúscules de l’acrònim si consta en el propi recurs o si es coneix el seu ús en publicacions reconegudes.
 - **Tipus de contingut:** es selecciona una categoria del tesaurus desplegable. Aquest camp informa sobre el tipus de recurs (p.ex: un atles, o una guia de carrers)
 - **Versió:** text que informa de l’edició en paper o versió electrònica del recurs.
@@ -131,7 +130,7 @@ Aquest apartat reuneix la informació indispensable per garantir la coherència 
 
 Dos camps de dades:
 - **Sistema de referència:** datum i projecció seleccionats a partir d’un desplegable; el web [Georepository](https://epsg.org/home.html) proporciona informació de tots els sistemes de referència.
-- **Unitats:** les unitats se seleccionen també des d’un desplegable que comunica amb un tesaurus controlat pel mateix GeoRef.
+- **Unitats:** les unitats se seleccionen també des d’un desplegable que comunica amb un tesaurus controlat pel mateix Ali-Bey.
 
 ### Recursos WMS
 
@@ -175,7 +174,7 @@ Aquesta secció permet gestionar els filtres desats per cercar recursos.
 
 La taula és un control paginat, que mostra fins a 25 registres per pàgina. Aquesta taula permet:
 - Ordenar els resultats per nom de filtre.
-- Cercar filtres per nom amb la icona de lupa
+- Cercar filtres per nom amb la icona de lupa.
 
 També permet esborrar filtres amb el botó "Esborrar". L’única funció possible prevista aquí és l’eliminació de filtres, ja que la seva creació o modificació s’executa des de la secció de filtres de recursos de la pàgina Llistat de recursos.
 
@@ -183,15 +182,14 @@ També permet esborrar filtres amb el botó "Esborrar". L’única funció possi
 
 ## Càrrega de capes WMS pròpies
 
-Amb un sentit semblant al d’associar capes WMS externes a l’inventari de recursos, també es poden carregar capes shape SHP (comprimides en ZIP) i
-ràsters TIFF al servidor de cartografia locals i mostrar-les a l'aplicació. Ali-Bey disposa d'una instància de [Geoserver](https://geoserver.org/), que pot servir cartografia seguint l'estàndard WMS. Podem aprofitar aquest servidor per carregar-hi capes de cartografia, i servir-les via WMS el que permet visualitzar-les com capes transparents en molts components de cartografia.
+Amb un sentit semblant al d’associar capes WMS externes a l’inventari de recursos, també es poden carregar capes shape SHP (comprimides en ZIP) i ràsters TIFF al servidor de cartografia locals i mostrar-les a l'aplicació. Ali-Bey disposa d'una instància de [Geoserver](https://geoserver.org/), que pot servir cartografia seguint l'estàndard WMS. Podem aprofitar aquest servidor per carregar-hi capes de cartografia, i servir-les via WMS el que permet visualitzar-les com capes transparents en molts components de cartografia.
 
 | ![](images/ca/custom_wms_layers_ca.png) | 
 |:--:| 
 | *Interfície de càrrega de capes WMS* |
 
 Recomanacions respecte el fitxer a pujar:
-- Les capes han d’estar en la projecció EPSG:4326 (WGS84).L’aplicació avisa de la incongruència abans de la càrrega efectiva final, però no al principi del procés de pujar l’arxiu.
+- Les capes han d’estar en la projecció EPSG:4326 (WGS84). L’aplicació avisa de la incongruència abans de la càrrega efectiva final, però no al principi del procés de pujar l’arxiu.
 - Es recomana que el nom del fitxer (Nom de la capa) a carregar resulti tant planer com sigui possible. Cal evitar espais, accents i caràcters especials.
 - Si bé no hi ha cap limitació de mida del fitxer, es recomana precaució. De l'ordre de desenes o centenars de Megabytes (una mica menys d'un Gb) funciona correctament. Mides més grans de fitxer poden causar problemes de capacitat del servidor.
 
@@ -200,8 +198,8 @@ Per afegir una capa cal:
 - Fer clic al botó Fitxer zip o tiff. Aquest control admet dues entrades possibles:
     - Els fitxers d’un mapa shapefile comprimits en un zip.
     - Un fitxer ràster de tipus TIFF.
-En el moment de seleccionar el fitxer es clica el botó Crear capa WMS i l'aplicació el pujarà al servidor. Aquest procés pot requerir un cert temps en funció de la velocitat de la nostra connexió(p.e. per 15 minuts per pujar un arxiu de 250MB). Apareixerà un indicador d'activitat al costat del control. Quan el fitxer hagi acabat de pujar, si tot ha anat bé, al costat del botó apareixerà una entrada amb el nom del fitxer I la mida. Finalment en quedarà constància a la taula.
-Aquest procés és similar al seguit quan afegim una capa WMS externa a un recurs; la diferència és que prèviament es crea una capa WMS al servidor local, a partir del shapefile o Tiff adjuntat. Aquesta capa WMS s'associa a un recurs cartogràfic especial de Ali-Bey nomenat "Servidor local geoserver de GeoRef". Aquest recurs cartogràfic es pot editar com la resta de recursos i totes les capes pròpies WMS que es creïn per aquesta via s’hi s'associaran. El recurs addicional serveix per vincular-hi capes que no estan disponibles a través de serveis WMS convencionals i que siguin d’ús freqüent al Museu.
+En el moment de seleccionar el fitxer es clica el botó Crear capa WMS i l'aplicació el pujarà al servidor. Aquest procés pot requerir un cert temps en funció de la velocitat de la nostra connexió (p.e. 15 minuts per pujar un arxiu de 250MB). Apareixerà un indicador d'activitat al costat del control. Quan el fitxer hagi acabat de pujar, si tot ha anat bé, al costat del botó apareixerà una entrada amb el nom del fitxer i la mida. Finalment en quedarà constància a la taula.
+Aquest procés és similar al seguit quan afegim una capa WMS externa a un recurs; la diferència és que prèviament es crea una capa WMS al servidor local, a partir del shapefile o Tiff adjuntat. Aquesta capa WMS s'associa a un recurs cartogràfic especial d'Ali-Bey anomenat "Servidor local geoserver de GeoRef". Aquest recurs cartogràfic es pot editar com la resta de recursos i totes les capes pròpies WMS que es creïn per aquesta via s’hi s'associaran. El recurs addicional serveix per vincular-hi capes que no estan disponibles a través de serveis WMS convencionals i que siguin d’ús freqüent al Museu.
 
 De la mateixa manera que amb la resta de capes WMS, un cop feta la càrrega al servidor la capa encara no està disponible al control de capes de les diverses seccions d'Ali-Bey. Per fer-la disponible, cal anar a Edició de recursos cartogràfics i activar-la des de Preferències visualització capes WMS (veure la secció següent). La capa apareixerà automàticament associada al recurs “Servidor local geoserver de GeoRef” i estarà disponible per ser visualitzada als llistats de recursos i de topònims, així com a l’edició d’aquests.
 
@@ -209,9 +207,7 @@ De la mateixa manera que amb la resta de capes WMS, un cop feta la càrrega al s
 
 ## Preferències visualització capes WMS
 
-En aquest apartat l'aplicació mostra un llistat de totes les capes WMS associades
-als recursos cartogràfics descrits així com les capes WMS pròpies que s’hagin
-carregat.
+En aquest apartat l'aplicació mostra un llistat de totes les capes WMS associades als recursos cartogràfics descrits així com les capes WMS pròpies que s’hagin carregat.
 
 | ![](images/ca/wms_layers_prefs_ca.png) | 
 |:--:| 
