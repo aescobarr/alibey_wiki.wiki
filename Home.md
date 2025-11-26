@@ -1,6 +1,6 @@
 | ![](images/382px-Ali-bey.jpg) | 
 |:--:| 
-| *Gravat de Domenec Badia, conegut com Ali bei el Abassí (Domingo Badía y Leblich) [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ali-bey.jpg?uselang=ca)* |
+| *Gravat de Domènec Badia, conegut com Ali bei el Abassí (Domingo Badía y Leblich) [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ali-bey.jpg?uselang=ca)* |
 
 1. <a href="#what">Què és Ali-Bey?</a>
 1. <a href="#why">Per què Ali-Bey?</a>
@@ -22,7 +22,7 @@ Desar la traça d’aquestes estimacions de georeferenciació permet:
 * **garanteix la coherència** entre si de les dades de localització de les mostres de col·leccions.
 * eventualment **permet revisar** la qualitat de la pròpia georeferenciació.
 
-La georeferenciació de col·leccions és un projecte capital a Ali-Bey.
+La georeferenciació de col·leccions és un projecte al que Ali-Bey dona resposta.
 
 <a name="why" />
 
@@ -34,7 +34,7 @@ Ali-Bey és l'àlies àrab de [Domènec Badia i Leblich](https://ca.wikipedia.or
 
 ### Tecnologia
 
-Ali-Bey és una aplicació web desenvolupada amb [Django](https://www.djangoproject.com/). Fa servir com a base de dades per magatzemar tota la informació [PostgreSQL](https://www.postgresql.org/) i fa servir com a servei de suport una instància de [GeoServer](https://geoserver.org/) que es fa servir per mostrar la cartografia dels topònims en forma de serveis [WMS](https://ca.wikipedia.org/wiki/Web_Map_Service) (Web Map Service).
+Ali-Bey és una aplicació web desenvolupada amb [Django](https://www.djangoproject.com/). Fa servir [PostgreSQL](https://www.postgresql.org/) com a base de dades per magatzemar tota la informació i fa servir com a servei de suport una instància de [GeoServer](https://geoserver.org/), que es fa servir per mostrar la cartografia dels topònims en forma de serveis [WMS](https://ca.wikipedia.org/wiki/Web_Map_Service) (Web Map Service).
 
 L'aplicatiu disposa d'una API desenvolupada en [Node.js](https://nodejs.org/en) amb el framework [Express.js](https://expressjs.com/) que exposa dades de l'aplicatiu en format [JSON](https://ca.wikipedia.org/wiki/JSON) que es poden usar en aplicacions externes.
 
@@ -85,7 +85,7 @@ S’indica en tot moment la posició del cursor en coordenades sobre una finestr
 
 Els controls del mapa de manera breu, són:
 - El zoom (+,-), en combinació amb el cursor que arrossega el mapa, permeten situar aquest en l’àmbit desitjat. La rodeta del ratolí actua igual com a zoom.
-- Per defecte el cursor actua com una maneta o pan i permet agafar i arrossegar l'enquadrament de la imatge sempre i quan es mantingui premut el botó esquerre del ratolí.
+- Per defecte, el cursor actua com una maneta o pan i permet agafar i arrossegar l'enquadrament de la imatge sempre i quan es mantingui premut el botó esquerre del ratolí.
 
 Per editar geometries al mapa:
 - L’edició de simetries queda disponible amb els tres botons que permeten delimitar respectivament línies, polígons o punts, al menú de l’esquerra, sota el zoom.
@@ -94,14 +94,14 @@ Per editar geometries al mapa:
     | *Controls de digitalització de geometria* |
     Es clica el botó corresponent per començar a crear la geometria, i s'afegeixen vèrtexs sobre el mapa.
 
-- A continuació hi ha l’opció de desar, modificar els punts o d’eliminar-los: per aquest fi es disposen dos botons més, l’un per editar, l’altra per esborrar. A més es creen petits menús virtuals que permeten actuar sobre el propi procés d’edició.
+- A continuació hi ha l’opció de desar, modificar els punts o d’eliminar-los: per aquest fi es disposen dos botons més, l’un per editar, l’altre per esborrar. A més es creen petits menús virtuals que permeten actuar sobre el propi procés d’edició.
     | ![](images/map_delete_edit.png) | 
     |:--:| 
     | *Controls d'edició de geometria* |
 
 
 Altres funcions del mapa associades al cursor:
-- En clicar un cop sobre una geometria (un polígon habitualment) s’invoca una pantalla amb la informació bàsica del topònim o del recurs cartogràfic que seleccionat després de prémer aquest botó.
+- En clicar un cop sobre una geometria (un polígon habitualment) s’invoca una pantalla amb la informació bàsica del topònim o del recurs cartogràfic seleccionat després de prémer aquest botó.
 - Dos clics del botó esquerre activen el zoom sobre el punt on està el cursor.
 
 Per últim hi ha un control de capes:
