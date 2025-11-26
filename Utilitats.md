@@ -5,7 +5,7 @@
 1. <a href="#grafiques">Gràfiques</a>
 1. <a href="#edicio_menu_utilitats">Edició menú utilitats</a>
 
-Aquesta secció conté eines que poden ser d'utilitat en el dia a dia d'Ali-Bey. Hi ha 2 grans blocs; la primera secció del menú d'utilitats conté eines "pròpies" que es troben dins d'Ali-Bey, la segona secció conté enllaços externs d'utilitat i és configurable (veure <a href="#edicio_menu_utilitats">Edició menú utilitats</a> més endavant).
+Aquesta secció conté una descripció de les eines disponibles a Ali-Bey i que poden ser d'utilitat en les tasques de georeferenciació. Hi ha 2 grans blocs; la primera secció del menú d'utilitats conté eines "pròpies" que es troben dins d'Ali-Bey, la segona secció conté enllaços externs d'utilitat i és configurable (veure <a href="#edicio_menu_utilitats">Edició menú utilitats</a> més endavant).
 
 <a name="cerca_toponims" />
 
@@ -39,7 +39,7 @@ Si es disposa d’una capa cartogràfica d’informació de polígons en format 
 | *Càlcul de centroides* |
 
 Cal que el fitxer d'entrada sigui un shapefile comprimit en un zip. Altres consideracions que cal tenir en compte:
-- El fitxer zip ha de contenir tots els fitxers del shapefile al primer nivell. No es suporten subcarpetes.
+- El fitxer zip ha de contenir tots els fitxers del shapefile al primer nivell. No es permeten subcarpetes.
 - Cal que el shapefile estigui en el sistema de referència EPSG:4326.
 - Els atributs que tingui el fitxer shapefile són ignorats. La única cosa que intervé en el càlcul és la geometria.
 - La incertesa de coordenades es calcula com el punt més allunyat de la corba del polígon, contant des del centroide. Si la geometria conté múltiples polígons, aquests es fusionen i es considera la geometria resultant com un sol polígon.
@@ -54,9 +54,9 @@ El context de la georeferenciació massiva està a cavall de la base de dades de
 
 El procés d'importació de topònims es resumeix en els següents passos:
 
-1. Prenem un fitxer vàlid (veure què entenem per un fitxer vàlid més avall) i el carreguem a Ali-Bey.
+1. Prenem un fitxer vàlid (format descrit més avall) i el carreguem a Ali-Bey.
 1. Ali-Bey executa una sèrie de comprovacions sobre el fitxer:
-    1. Que l'estructura sigui correcta (nombre de columnes)
+    1. Que l'estructura sigui correcta (nombre de columnes).
     1. Que els camps tinguin format correcte (les coordenades siguin números, que els camps obligatoris siguin plens, etc).
 1. Si les comprovacions anteriors fallen per algun motiu, s'atura la càrrega i s'emet un informe d'errors. Cal que l'usuari repassi el fitxer i solventi aquests errors.
 1. Si el fitxer és vàlid, es creen els topònims a la base de dades.
@@ -95,13 +95,13 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Le
 - ❌**Versió capturada del recurs**
     - Nom del recurs de georeferenciació usat en la geolocalització del topònim. Pot tenir com valor qualsevol nom del llistat de Recursos-
 - ✅**Nom del topònim al recurs**
-    - Nom del topònim en el recurs de georeferenciació usat. Pot ser diferent del nom del topònim a Alibey, camp opcional.
+    - Nom del topònim en el recurs de georeferenciació usat. Pot ser diferent del nom del topònim a Ali-Bey, camp opcional.
 - ✅**Data**
     - Data de la georeferenciació. Admet un rang ample de formats, però es recomana usar DD/MM/YYYY (p.ex 03/05/2009). Aquest camp és opcional, es deixa en blanc si no s'especifica.
 - ❌**Coordenada x original**
-    - Coordenada x original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+    - Coordenada x original del topònim, en les unitats originals (ja siguin metres o graus decimals)
 - ❌**Coordenada y original**
-    - Coordenada y original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+    - Coordenada y original del topònim, en les unitats originals (ja siguin metres o graus decimals)
 - ✅**Altitud profunditat màxima(m)**
     - Profunditat màxima, en número de metres. Es permeten decimals. Aquest camp no és obligatori.
 - ✅**Altitud profunditat mínima(m)**
@@ -111,7 +111,7 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Le
 - ❌**Georeferenciador**
     - Nom del georeferenciador, en la forma [nom cognom].
 - ✅**Observacions**
-    - Observacions del procés de georeferenciació. No obligatori.
+    - Observacions del procés de georeferenciació. 
 
 Els errors o incidències en el fitxer d’importació poden ser diversos:
 - En general s'ha de vigilar que no hi hagi espais en blanc.
@@ -199,19 +199,19 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. L'
 - ❌**Versió capturada del recurs** ([georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources))
     - Nom del recurs de georeferenciació usat. Aquest ha d'estar present a la llista de Recursos
 - ❌**Coordenada x original** ([verbatimLongitude](https://dwc.tdwg.org/terms/#dwc:verbatimLongitude))
-    - Coordenada x original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+    - Coordenada x original del topònim, en les unitats originals (ja siguin metres o graus decimals)
 - ❌**Coordenada y original** ([verbatimLatitude](https://dwc.tdwg.org/terms/#dwc:verbatimLatitude))
-    - Coordenada y original del topònim, en les unitats originals (ja siguin metres o latitud/longitud)
+    - Coordenada y original del topònim, en les unitats originals (ja siguin metres o graus decimals)
 - ✅**Data** ([georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate))
     - Data de la georeferenciació. Admet un rang ample de formats, però es recomana usar DD/MM/YYYY (p.ex 03/05/2009). Si no s'indica el camp es deixa en blanc.
 - ❌**Georeferenciador** ([georeferencedBy](https://dwc.tdwg.org/terms/#dwc:georeferencedBy))
     - Nom del georeferenciador, en la forma [nom cognom].
 - ✅**Altitud profunditat màxima(m)** ([maximumDepthInMeters](https://dwc.tdwg.org/terms/#dwc:maximumDepthInMeters))
-    - Profunditat màxima, en número de metres. Es permeten decimals. Aquest camp no és obligatori.
+    - Profunditat màxima, en número de metres. Es permeten decimals. 
 - ✅**Altitud profunditat mínima(m)** ([minimumDepthInMeters](https://dwc.tdwg.org/terms/#dwc:minimumDepthInMeters))
-    - Profunditat mínima, en número de metres. Es permeten decimals. Aquest camp no és obligatori.
+    - Profunditat mínima, en número de metres. Es permeten decimals. 
 - ✅**Observacions** ([georeferenceRemarks](https://dwc.tdwg.org/terms/#dwc:georeferenceRemarks))
-    - Observacions del procés de georeferenciació. No obligatori.
+    - Observacions del procés de georeferenciació. 
 - ❌**Incertesa de coordenades(m)** ([coordinateUncertaintyInMeters](https://dwc.tdwg.org/terms/#dwc:coordinateUncertaintyInMeters))
     - Incertesa de coordenades en metres al voltant de la coordenada original. Aquest camp només és obligatori si la geometria és un punt. En cas contrari, es calcula a partir del radi d'incertesa de la geometria del topònim. 
 - ❌**Geometria del topònim** ([footprintWKT](https://dwc.tdwg.org/terms/#dwc:footprintWKT))
@@ -249,7 +249,7 @@ Hi ha vàries seccions que cal comentar:
 - **Idioma:** El menú d'utilitats està personalitzat per cadascun dels idiomes de l'aplicació; això vol dir que potencialment el menú en castellà pot ser diferent del menú en anglès o català. Aquesta etiqueta ens informa simplement de l'idioma en el que estem treballant actualment (i que podem canviar) des del selector de menú de l'idioma.
 - **Botonera de controls:** 
     - **Afegir fila:** Afegeix una fila en blanc a la taula, que es pot editar.
-    - **Desar taula:** Els canvis a la taula no es faran efectius fins que no fem clic a "Desar taula". El moment en què desem, els canvis es persisteixen. 
+    - **Desar taula:** Els canvis a la taula no es faran efectius fins que no fem clic a "Desar taula". El moment en què desem, els canvis persisteixen. 
     - **Desfer canvis:** Si cliquem aquest botó, tornarem la taula a l'estat en què estava el darrer cop que vam clicar "Desar taula". Tots els canvis que haguem fet però no haguem desat es perdran.
 
 Cadascuna de les files de la taula ténen les columnes següents:
