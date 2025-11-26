@@ -219,11 +219,11 @@ Per a una mateixa fitxa de topònim, l’existència de versions pot respondre a
 - **Consideracions particulars** pròpies de localitats difuses que s’hagin descrit per part de més d’un autor i que suposin extensions entitats cartogràfiques amb diferències relatives.
 
 Els camps d'informació de la versió són els següents:
-- **Número versió:** identificador numèric de la versió que s’assigna manualment de forma que s’espera que sigui correlativa, començant per el número 1. El codi de la versió té valor per a la gestió de la base de dades de topònims georeferenciats. Camp OBLIGAT.
+- **Número versió:** identificador numèric de la versió que s’assigna manualment de forma que s’espera que sigui correlativa, començant pel número 1. El codi de la versió té valor per a la gestió de la base de dades de topònims georeferenciats. Camp OBLIGAT.
 - **Qualificador versió:** una informació idònia per destacar les versions preferents per la seva qualitat i/o segons la variació històrica de l’extensió del topònim; s’informa d’acord amb un desplegable associat al tesaure Qualificadors de versió d'Ali-Bey.
 - **Versió capturada del recurs:** cal seleccionar un dels recursos documentats a Ali-Bey ( Recursos cartogràfics ); per informar la fitxa n’hi ha prou en escriure al caixetí al menys tres caràcters del nom del recurs per aconseguir el desplegament dels recursos que contenen els caràcters introduïts i seleccionar el que s’escau. Aquest camp es correspon amb el camp [dwc:georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources) de l'estàndard Darwin Core.
 - **Protocol de georeferenciació:** Indica el protocol exacte que s'ha seguit per georeferenciar la versió. Els protocols es poden trobar al tesaure de Protocols de Georeferenciació. Aquest camp es correspon amb el camp [dwc:georeferenceProtocol](https://dwc.tdwg.org/terms/#dwc:georeferenceProtocol) de l'estàndard Darwin Core.
-- **Nom del topònim al recurs:** expressió literal del topònim al recurs de referència; no ha de ser necessàriament coincident amb la forma continguda a la base de dades de col·leccions per variacions ortogràfiques, de llengua, errors, etc.Facilita la traçabilitat del procediment seguit de georeferenciació. Camp OBLIGAT. El nom és obligatori perquè permet assignar-li una etiqueta de text a la versió d’un topònim.
+- **Nom del topònim al recurs:** expressió literal del topònim al recurs de referència; no ha de ser necessàriament coincident amb la forma continguda a la base de dades de col·leccions per variacions ortogràfiques, de llengua, errors, etc. Facilita la traçabilitat del procediment seguit de georeferenciació. Camp OBLIGAT. El nom és obligatori perquè permet assignar-li una etiqueta de text a la versió d’un topònim.
 - **Data:** La data en què s'ha estimat la versió de georeferenciació. Aquest és un control de calendari, que per defecte subministra la data actual. La data és en format DD/MM/YYYY, on per exemple 10/07/2025 es correspon al 10 de Juliol de 2025. Es pot fer servir el control de calendari, o bé escriure directament la data en aquest format a la casella. Aquest és un camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate) de l'estàndard Darwin Core.
 
 Els camps llistats a continuació són els camps que temàticament fan referència a les dades de georeferenciació:
@@ -238,7 +238,7 @@ Els camps llistats a continuació són els camps que temàticament fan referènc
 
 ### Geometria de versions
 
-El mapa mostra la cartografia de la versió del topònim. En vermell es mostra una geometria de prova digitalitzada, en aquest cas un polígon. El cercle blau representa el cercle mínim contenidor [Smallest Enclosing Circle](https://en.wikipedia.org/wiki/Smallest-circle_problem), mentre que el marcador de punt ens indica la ubicació del centroide. Per més detall sobre el càlcul de centroides, veieu la secció [Càlcul d'incertesa de coordenades](https://github.com/aescobarr/alibey_wiki/wiki/Top%C3%B2nims#c%C3%A0lcul-dincertesa-de-coordenades).
+El mapa mostra la cartografia de la versió del topònim. En vermell es mostra una geometria de prova, en aquest cas un polígon. El cercle blau representa el cercle mínim contenidor [Smallest Enclosing Circle](https://en.wikipedia.org/wiki/Smallest-circle_problem), mentre que el marcador de punt ens indica la ubicació del centroide. Per més detall sobre el càlcul de centroides, veieu la secció [Càlcul d'incertesa de coordenades](https://github.com/aescobarr/alibey_wiki/wiki/Top%C3%B2nims#c%C3%A0lcul-dincertesa-de-coordenades).
 
 | ![](images/site_version_map.png) | 
 |:--:| 
@@ -250,8 +250,8 @@ El camp de mapa permet afegir informació geomètrica a la versió, i aquesta in
 - Incertesa de coordenades, expressada en metres.
 
 Hi ha 2 vies possibles per incorporar aquesta informació:
-- Digitalització manual al mapa de la informació geogràfica, usant els controls de digitalització
-- Importació de la geometria en format shapefile i sistema de referència EPSG:4326
+- Digitalització manual al mapa de la informació geogràfica, usant els controls de digitalització.
+- Importació de la geometria en format shapefile i sistema de referència EPSG:4326.
 
 #### Digitalització manual
 
@@ -265,7 +265,7 @@ En aquest cas, es fa l'entrada de coordenades via teclat. Per activar aquesta fu
 |:--:| 
 | *Captura de coordenades per teclat* |
 
-Els valors informats als camps de coordenades originals són literalment els que s’han trobat en el recurs. Si es consideren vàlids i corresponen amb l’estàndard del Museu són els valors a introduir en els camps definitius. En cas contrari, caldrà reprojectar els valors per disposar dels que finalment s’incorporin a la fitxa. En qualsevol cas, aquests valors s'informen en coordenades en latitud/longitud en graus decimals (p.ex Lng: 1.66, Lat: 42.02) projectats al sistema de referència EPSG:4326.
+Els valors informats als camps de coordenades originals són literalment els que s’han trobat en el recurs. Si es consideren vàlids, i corresponen amb l’estàndard del Museu, són els valors a introduir en els camps definitius. En cas contrari, caldrà reprojectar els valors per disposar dels que finalment s’incorporin a la fitxa. En qualsevol cas, aquests valors s'informen en coordenades en latitud/longitud en graus decimals (p.ex Lng: 1.66, Lat: 42.02) projectats al sistema de referència EPSG:4326.
 
 És imprescindible anotar un valor d’Incertesa de coordenades . En cas que no es conegui li correspon un valor “-1”. El valor “0” queda reservat per indicar la incertesa nul·la.
 
@@ -314,7 +314,7 @@ La geometria no és definitiva i es pot modificar (eliminar o editar):
 
 Si fem clic en editar, la geometria canvia. Els vèrtexs apareixen, i la vora del polígon canvia a una línia discontínua. Apareixen dos botons "Save" i "Cancel" al costat del botó d'editar. El botó "Save" aplica els canvis, mentre que "Cancel" descarta tots els canvis i ens deixa la geometria tal com la teníem abans de començar a modificar.
 
-Podem modificar els vèrtexs clicant i arrossegant. Entre els vèrtexs reals apareixen vèrtexs translúcids, que ens permeten si hi fem clic crear un vèrtex intermedi addicional. 
+Podem modificar els vèrtexs clicant i arrossegant. Entre els vèrtexs reals apareixen vèrtexs translúcids, que ens permeten, si hi fem clic, crear un vèrtex intermedi addicional. 
 
 | ![](images/edit_polygon_drag_vertex.png) | 
 |:--:| 
