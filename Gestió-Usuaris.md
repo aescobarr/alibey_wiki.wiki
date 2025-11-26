@@ -1,10 +1,10 @@
 1. <a href="#propi_usuari">Gestió del propi usuari</a>
 1. <a href="#altres_usuaris">Gestió altres usuaris (administració)</a>
 
-Un cop ens hem identificat a Ali-Bey amb el nostre usuari i password, tindrem accés a diferents nivells de gestió en funció del nostre usuari. Els usuaris d'Ali-Bey cauen dins de dos grans categories en funció de si tenim el permís d'Administració o no.
+Un cop ens hem identificat a Ali-Bey amb el nostre usuari i password, tindrem accés a diferents nivells de gestió en funció del nostre usuari. Els usuaris d'Ali-Bey cauen dins de dos grans categories en funció de si tenen el permís d'Administració o no.
 
--**Usuaris administradors:** ténen el permís d'administrador, de manera que poden concedir qualsevol permís de l'aplicació a qualsevol altre usuari, ells mateixos inclosos. També poden crear, editar i desactivar usuaris.
--**Usuaris no administradors:** no ténen el permís d'administrador. No poden concedir permisos ni canviar permisos d'altres usuaris ò propis.
+-**Usuaris administradors:** tenen el permís d'administrador, de manera que poden concedir qualsevol permís de l'aplicació a qualsevol altre usuari, ells mateixos inclosos. També poden crear, editar i desactivar usuaris.
+-**Usuaris no administradors:** no ténen el permís d'administrador. No poden concedir permisos ni canviar permisos d'altres usuaris o propis.
 
 <a name="propi_usuari" />
 
@@ -45,13 +45,13 @@ El formulari de canvi de password permet modificar el password actual. És un fo
 
 ## Gestió altres usuaris (administració)
 
-Els usuaris administradors ténen accés a tot el que pot fer un usuari no administrador, però a més ténen accés a la interfície de gestió d'usuaris. Des d'aquesta poden fer el següent:
-- Donar d'alta usuaris nous
-- Modificar les dades d'usuaris
-- Esborrar usuaris
-- Desactivar o activar usuaris
-- Canviar passwords d'altres usuaris
-- Assignar o revocar permisos
+Els usuaris administradors tenen accés a tot el que pot fer un usuari no administrador, però a més ténen accés a la interfície de gestió d'usuaris. Des d'aquesta poden fer el següent:
+- Donar d'alta usuaris nous.
+- Modificar les dades d'usuaris.
+- Esborrar usuaris.
+- Desactivar o activar usuaris.
+- Canviar passwords d'altres usuaris.
+- Assignar o revocar permisos.
 
 Accedim a aquestes funcionalitats a través de l'item de menú "Gestió usuaris" que està disponible al menú de login de l'aplicatiu. La interfície central de gestió d'usuaris és una taula paginada amb 25 registres per pàgina.
 
@@ -61,15 +61,15 @@ Accedim a aquestes funcionalitats a través de l'item de menú "Gestió usuaris"
 
 Aquesta taula funciona com qualsevol altra taula d'Ali-Bey: cada registre de la taula representa un usuari de l'aplicació i podem navegar pels registres, ordenar per columnes i cercar usuaris. Els diferents botons de la taula ens permeten realitzar diferents accions:
 
-- ![](images/ca/add_site_ca.png) Afegir nou usuari
+- ![](images/ca/add_site_ca.png) Afegir nou usuari.
 - ![](images/delete_button.png) Esborrar usuari: aquest és un esborrat autèntic. Si usem aquesta acció, s'elimina l'usuari i es fa un esborrat en cascada de tots els topònims i recursos que l'usuari ha entrat a Ali-Bey. Tal com s'informa a la pantalla de gestió, és una opció que hauria d'usar-se amb molta precaució i en general si volem que un usuari deixi de tenir accés a l'aplicació és millor desactivar-lo.
-- ![](images/edit_button) Editar usuari: ens permet modificar les dades de l'usuari i els seus permisos (veure permisos, més endavant)
-- ![](images/change_password_button.png) Modificar password: ens permet modificar el password d'un altre usuari
+- ![](images/edit_button) Editar usuari: ens permet modificar les dades de l'usuari i els seus permisos (veure permisos, més endavant).
+- ![](images/change_password_button.png) Modificar password: ens permet modificar el password d'un altre usuari.
 - ![](images/lock_user_button.png) Desactivar/Activar usuari: ens permet desactivar o tornar a activar un usuari.
 
 ### Afegir nou usuari
 
-La interfície d'afegir nou usuari té 2 parts, Dades de l'usuari i permisos. La majoria de dades d'usuari són molt simples i no requereixen comentari addicional
+La interfície d'afegir nou usuari té 2 parts, Dades de l'usuari i permisos. La majoria de dades d'usuari són molt simples i no requereixen comentari addicional.
 
 - Dades usuari:
     - Nom
@@ -119,7 +119,7 @@ La desactivació d'usuaris és un esborrat "tou". L'efecte immediat que té el b
 El segon avantatge que té aquest procediment és que és completament reversible; un usuari desactivat es pot tornar a activar si convé.
 
 >[!NOTE]
-> Un usuari desactivat es mostra a la taula en gris, i amb la lletra en cursiva
+> Un usuari desactivat es mostra a la taula en gris, i amb la lletra en cursiva.
 
 | ![](images/locked_user.png) | 
 |:--:| 
