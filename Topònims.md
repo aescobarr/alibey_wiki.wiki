@@ -8,17 +8,15 @@
 
 ## Topònims
 
-La pestanya de Topònims està plenament orientada a la gestió del projecte de georeferenciació de col·leccions del museu. Per aquesta raó, els topònims tractats provénen de les localitats amb mostres de col·leccions i s’estableixen camps d’enllaç entre les dues bases de dades: la de col·leccions i la de topònims d'Ali-Bey.
+La pestanya de Topònims està plenament orientada a la tasca principal de georeferenciació de col·leccions del museu. Per aquesta raó, els topònims tractats provénen de les localitats amb mostres de col·leccions i s’estableixen camps d’enllaç entre les dues bases de dades: la de col·leccions i la de topònims d'Ali-Bey.
 
-Per topònim es pot considerar el concepte estricte i també combinacions de text en relació a un topònim. Per exemple, “al cim del Puigmal” representa una
-combinació de text que restringeix de forma néta i interpretable sobre cartografia l’extensió del topònim Puigmal. Poder distingir entre assignar la georeferenciació d’una localitat a un cim o a tota la muntanya incidirà en l’afinació de les anàlisis de distribució geogràfica dels organismes associats a aquesta localitat de recol·lecció.
+Per topònim es pot considerar el concepte estricte i també combinacions de text en relació a un topònim. Per exemple, “al cim del Puigmal” representa una combinació de text que restringeix de forma neta i interpretable sobre cartografia l’extensió del topònim Puigmal. Poder distingir entre assignar la georeferenciació d’una localitat a un cim o a tota la muntanya incidirà en l’afinació de les anàlisis de distribució geogràfica dels organismes associats a aquesta localitat de recol·lecció.
 
 Davant la gran casuística de localitats indicades amb textos referits a topònims, les prioritats per assignar-hi fitxa de georeferenciació a Georef són:
 - Referència explícita a la base de dades de col·leccions.
 - La interpretació geomètrica de la georeferenciació respecte el topònim resulti suficientment repetible en el seu càlcul.
 
-Davant de localitats que ofereixen dubtes considerables és preferible partir de la georeferenciació del(s) topònims(s) disponibles a Ali-Bey i estimar la
-georeferenciació de la localitat al registre de la base de dades de col·leccions com una estimació singular, les precisions de la qual s’haurien de documentar només a la fitxa de la BD de col·leccions.
+Davant de localitats que ofereixen dubtes considerables és preferible partir de la georeferenciació del(s) topònims(s) disponibles a Ali-Bey i estimar la georeferenciació de la localitat al registre de la base de dades de col·leccions com una estimació singular, les precisions de la qual s’haurien de documentar només a la fitxa de la BD de col·leccions.
 
 Accedim a les funcionalitats de topònims a través del menú -> Topònims. Tenim disponibles les accions següents:
 
