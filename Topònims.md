@@ -28,7 +28,7 @@ Accedim a les funcionalitats de topònims a través del menú -> Topònims. Teni
 - **Llistat:** el llistat de topònims es composa d'un llistat tabular, a més d'un mapa que mostra la geometria associada a les darreres versions dels topònims.
 - **Afegir nou topònim:** Accés directe a donar d'alta un nou topònim a la base de dades.
 - **Arbre:** representació jeràrquica del llistat de topònims. 
-- **Llistat de filtres de topònims:** l'eina de llistat de topònims disposa d'un filtre que permet desar les configuracions del filtre. Aquest llistat de filtres es pot consultar en aquesta secció.
+- **Llistat de filtres de topònims:** l'eina de llistat de topònims disposa d'un filtre que, alhora, es pot desar per a una posterior utilización. El llistat de filtres desats es pot consultar en aquesta secció.
 
 >[!NOTE]
 >Cada topònim present a la base de dades conté una referència al topònim que el conté ( per exemple, el municipi d'<i>Abadiño</i> està contingut dins de la província de <i>Bizkaia</i> ), de manera que això permet representar el llistat en forma d'arbre amb els contenidors als nivells superiors i els continguts als nivells inferiors i descendents.
@@ -70,9 +70,9 @@ Aquest llistat d'icones permet fer una exportació de la vista actual de la taul
 
 ### 2. Filtre d'organització
 
-Les fitxes de topònims queden assignades a organitzacions. En crear un usuari, es demana l’organització a la qual pertany (veure [Gestió d'usuaris](https://github.com/aescobarr/alibey_wiki/wiki/Gesti%C3%B3-Usuaris#afegir-nou-usuari)). Les organitzacions es poden donar d'alta com un tesaurus més de l'aplicació. En conseqüència cada usuari pot gestionar els topònims en què hagi creat una versió. Quan un topònim es dona d'alta, queda assignat a l’organització a la qual pertany l'usuari que va entrar la darrera versió del topònim.
+Les fitxes de topònims queden assignades a organitzacions, per exemple el propi Museu. En crear un usuari, es demana l’organització a la qual pertany (veure [Gestió d'usuaris](https://github.com/aescobarr/alibey_wiki/wiki/Gesti%C3%B3-Usuaris#afegir-nou-usuari)). Les organitzacions es poden donar d'alta com un tesaurus més de l'aplicació. En conseqüència cada usuari pot gestionar els topònims en què hagi creat una versió. Quan un topònim es dona d'alta, queda assignat a l’organització a la qual pertany l'usuari que va entrar la darrera versió del topònim.
 
-Aquest botó permet filtrar de manera ràpida els topònims que han incorporat usuaris que pertanyen a la organització que posa al text del botó, o eliminar el filtre amb el botó "Tots". Això està pensat per facilitar que els usuaris treballin amb subconjunts de topònims, i permet organitzar-los en grups de treball.
+Aquest botó permet filtrar de manera ràpida els topònims que han incorporat usuaris que pertanyen a l'organització que posa al text del botó, o eliminar el filtre amb el botó "Tots". Això està pensat per facilitar que els usuaris treballin amb subconjunts de topònims, i permet organitzar-los en grups de treball.
 
 >[!NOTE]
 >El filtre d'organització no es desa com a part del filtre de topònims. Està pensat més aviat com una drecera ràpida per separar grups de topònims.
@@ -88,8 +88,8 @@ El filtre de topònims permet crear filtres sobre el llistat de topònims mitjan
 
 - Quan es clica el botó ![](images/ca/add_condition_site_filter_ca.png), s'afegeix una condició en blanc a la llista de condicions. 
 - Per eliminar una condició, simplement fem clic al botó ![](images/ca/delete_condition_site_filter_ca.png) de la llista de condicions. 
-- Quan tenim un filtre construit, fem ![](images/ca/apply_filter_site_ca.png) per aplicar-lo. 
-- Per resetejar el filtre i deixar-lo net (eliminem totes les condicions), cliquem a ![](images/ca/clear_filter_site_ca.png).
+- Quan tenim un filtre construït, fem ![](images/ca/apply_filter_site_ca.png) per aplicar-lo. 
+- Per reinicir el filtre i deixar-lo net, és a dir, eliminem totes les condicions, cliquem a ![](images/ca/clear_filter_site_ca.png).
 
 | ![](images/ca/filtre_sites.png) | 
 |:--:| 
@@ -99,18 +99,18 @@ Cada condició afegida té les columnes:
 
 #### Operador
 
-A la primera condició que afegim, aquesta columna està en blanc. Serveix per concatenar condicions, i ens permet concatenar-les amb els operadors lògics AND ò OR. Si concatenem dues condicions amb AND, només es mostraran els topònims que compleixin les dues condicions. Si usem l'operador OR, es mostraran els topònims que compleixin qualsevol de les dues condicions.
+A la primera condició que afegim, aquesta columna està en blanc. Serveix per concatenar condicions, i ens permet concatenar-les amb els operadors lògics AND o OR. Si concatenem dues condicions amb AND, només es mostraran els topònims que compleixin les dues condicions. Si usem l'operador OR, es mostraran els topònims que compleixin qualsevol de les dues condicions.
 
 #### NOT
 
-Aquesta columna permet negar la condició. Si s'activa, la condició actual s'inverteix. Per exemple, si tenim una condició geogràfica definida, i la neguem, la condició passa de ser "topònims dins del polígon digitalitzat" a "topònims NOT a dins del polígon digitalitzat", o dit d'una manera més senzilla, "topònims fora del polígon digitalitzat".
+Aquesta columna permet negar la condició. Si s'activa, la condició actual s'inverteix. Per exemple, si tenim una condició geogràfica definida, i la neguem, la condició passa de ser "topònims DINS del polígon digitalitzat" a "topònims FORA del polígon digitalitzat", o dit d'una manera més senzilla.
 
 #### Condició i Valor
 
-La llista de condicions (i valors de les mateixes) per les quals podem aplicar un filtre. Per cadascuna de les condicions anteriors, podem especificar un valor. En alguns casos el valor es tria d'una llista, en altres casos s'escriu o es digitalitza un element geogràfic sobre el mapa. La llista de condicions/valors són:
+Per cadascuna de les condicions anteriors, podem especificar un valor. En alguns casos el valor es tria d'una llista, en altres casos s'escriu o es digitalitza un element geogràfic sobre el mapa. La llista de condicions (i valors de les mateixes) per les quals podem aplicar un filtre són:
 
 1. **Nom:** El nom del topònim. Aquest camp accepta una cadena de text, que pot ser parcial. Per exemple, si afegim 'aba' com a condició de nom, això ens tornarà "Abadiño", "Abanga-Bigne", "Abanto" ...
-1. **Autor:** L'autor del topònim, a triar de la llista d'usuaris de l'aplicació.
+1. **Autor:** L'autor de la georeferenciació del topònim, a triar de la llista d'usuaris de l'aplicació.
 1. **Tipus:** El tipus de topònim, a triar del tesaure de Tipus de topònims.
 1. **Aquàtic?:** Ens permet triar topònims aquàtics i terrestres. Els valors possibles són "Sí" (per seleccionar topònims Aquàtics) o "No" (per terrestres).
 1. **Versió:** Qualificador de Versió del topònim. Es tria de la llista del Tesaure de Qualificadors de versió.
@@ -144,8 +144,7 @@ Pot convenir desar les condicions d’una cerca de manera que les condicions d�
 |:--:| 
 | *Control de desat i càrrega de filtres* |
 
-- Per desar una selecció de condicions, cal assignar-li un nom a la finestreta *Carregar filtre* i a continuació clicar el botó *Desar i filtrar*. Amb aquesta
-operació s’obtenen els resultats de la consulta i alhora es desen les condicions de la mateixa sota el nom assignat.
+- Per desar una selecció de condicions, cal assignar-li un nom a la finestreta *Carregar filtre* i a continuació clicar el botó *Desar i filtrar*. Amb aquesta operació s’obtenen els resultats de la consulta i alhora es desen les condicions de la mateixa sota el nom assignat.
 - Per activar un filtre desat s’escriu el nom d’aquest a la finestreta *Carregar filtre*; els tres primers caràcters escrits obren la llista dels filtres desats coincidents. A continuació es despleguen les condicions del filtre escollit i només cal executar la cerca.
 - En cas d’oblit del nom del filtre desat que es vol activar, es pot obrir el llistat complert clicant Llista de filtres de topònims situada a la pestanya de Topònims.
 - Per editar un filtre desat, primer el carreguem. Aleshores es modifica com convingui (afegint o traient condicions, etc). Finalment es clica Desar i filtrar. L’aplicació donarà un avís de Ja existeix un filtre amb aquest nom; només cal confirmar que es vol desar el filtre per salvar els canvis fets
@@ -168,7 +167,7 @@ Els controls de la taula ens permeten realitzar les accions següents:
 ## Afegir nou topònim
 
 Clicant en aquest element de menú, podem donar d'alta un nou topònim al sistema. La fitxa del topònim està dividida en varis apartats:
-- Dades bàsiques: la informació descriptiva i d’autoria del topònim.
+- Dades bàsiques: la informació descriptiva i d’autoria de la georeferenciació del topònim.
 - Versions: llistat de versions de georeferenciació del mateix topònim.
 - Dades versió: informació referida cadascuna de les versions.
 - Mapa: mostra la geometria associada a cada versió, així com la informació del centroide/incertesa si aplica.
@@ -192,7 +191,7 @@ Els camps d'informació són els següents:
 
 El control de Topònim pare és una mica complex i requereix una mica d'informació addicional. Hi ha dues maneres possibles de seleccionar el topònim superior:
 - Navegar manualment per l'arbre de topònims i seleccionar el topònim clicant a la casella de selecció
-- El control incorpora una casella de cerca, que permet cercar per nom (no és sensible a majúscules, i pot buscar parts de noms). Quan escriguim una cadena de cerca, apareixerà un desplegable amb totes les possibles coincidències. Quan trobem el topònim que cerquem, si el seleccionem al desplegable quedarà automàticament al control.
+- El control incorpora una casella de cerca, que permet cercar per nom (no és sensible a majúscules, i pot buscar parts de noms). Quan escrivim una cadena de cerca, apareixerà un desplegable amb totes les possibles coincidències. Quan trobem el topònim que cerquem, si el seleccionem al desplegable quedarà automàticament al control.
 
 En qualsevol dels dos casos, un cop s'ha fet una selecció al control a la part superior apareix un llistat de topònims amb la jerarquia completa. Per exemple, si seleccionem el topònim "Alemanya - Alemanya (estat) (Terrestre)" veurem el següent:
 
@@ -212,7 +211,7 @@ Quan hem acabat d'afegir les dades bàsiques, ens apareix el formulari de versio
 >Quan hem afegit les dades bàsiques, tenim dos botons diferents per desar: "Desar Topònim" i "Desar Versió". Aquests botons fan coses diferents: si cliquem a "Desar Topònim"
 >desarem les dades bàsiques. Si cliquem a "Desar Versió", desarem les dades de la versió.
 
-Les versions poden obeir a diverses raons. Una discriminació notable entre versions o categories d’un mateix topònim podria ser la referida a l’àmbit marí o terrestre, quan això és possible. Tanmateix aquesta divisió en realitat representa dos àmbits geogràfics diferents, per la qual cosa ja està previst que un sol qualificador (terrestre/aquàtic) sigui suficient per distingir les dues àrees d’un mateix topònim. Aquests dos àmbits es resolen a Ali-Bey mitjançant dues fitxes separades.
+Les versions poden obeïr a diverses raons. Una discriminació notable entre versions o categories d’un mateix topònim podria ser la referida a l’àmbit marí o terrestre, quan això és possible. Tanmateix aquesta divisió en realitat representa dos àmbits geogràfics diferents, per la qual cosa ja està previst que un sol qualificador (terrestre/aquàtic) sigui suficient per distingir les dues àrees d’un mateix topònim. Aquests dos àmbits es resolen a Ali-Bey mitjançant dues fitxes separades.
 
 Per a una mateixa fitxa de topònim, l’existència de versions pot respondre a:
 - A una **diversitat de recursos cartogràfics** externs emprats per estimar la georeferenciació d’un mateix topònim o perquè s’ha calculat segons les eines disponibles en cada moment i per tant s’obtenen versions millorades.
