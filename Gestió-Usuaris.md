@@ -91,7 +91,7 @@ A la secció de permisos es defineix què podrà i que no podrà fer dins l'apli
     - **Edició de recurs cartogràfic:** Permet editar recursos (afegir, editar i eliminar).
     - **Edició de topònims:** Permet editar topònims. Quan s'activa aquest permís, cal seleccionar a partir de quin nivell jeràrquic de topònim l'usuari pot editar. Si es selecciona "Tots els topònims", l'usuari podrà modificar topònims a qualsevol nivell de l'arbre de topònims. Si es tria qualsevol topònim per sota d'aquest, l'usuari podrà editar, però només topònims per sota d'aquest.
 
->[!NOTE] 
+>[!NOTE]
 > Aquesta edició jeràrquica de topònims permet crear usuaris "responsables" de diferents regions de l'arbre de topònims. Si per exemple tenim un usuari que pot editar "Andorra - Andorra (estat) (terrestre)" això vol dir que si aquest usuari afegeix un topònim nou, a la hora de triar el node superior a la fitxa de topònim podrà triar com a màxim Andorra. Similarment, podrà editar qualsevol topònim per sota d'Andorra, però no podrà modificar res per sobre d'aquest. Per exemple, no podrà afegir ni modificar topònims a "Alemanya".
 
 ### Esborrar usuari
@@ -104,7 +104,7 @@ Si usem aquesta opció, Ali-Bey mostra un diàleg de confirmació amb la llista 
 |:--:| 
 | *Esborrat en cascada d'usuari* |
 
->[!NOTE] 
+>[!NOTE]
 > Com més actiu hagi estat un usuari, més dràstics seran els efectes d'un esborrat en cascada. 
 
 ### Editar usuari

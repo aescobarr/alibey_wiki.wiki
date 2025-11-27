@@ -84,7 +84,7 @@ Aquest botó permet filtrar de manera ràpida els topònims que han incorporat u
 
 El filtre de topònims permet crear filtres sobre el llistat de topònims mitjançant expressions lògiques. Aquests filtres poden ser relativament complexos, i per aquest motiu es poden desar i recuperar posteriorment.
 
->[!NOTE] 
+>[!NOTE]
 >Els filtres aplicats es manifesten tant a la vista tabular, com al mapa. El mapa només mostrarà la geometria associada a les darreres versions dels topònims que compleixen les condicions de filtre.
 
 - Quan es clica el botó ![](images/ca/add_condition_site_filter_ca.png), s'afegeix una condició en blanc a la llista de condicions. 

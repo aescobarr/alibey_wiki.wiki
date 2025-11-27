@@ -72,7 +72,7 @@ Els controls de la taula ens permeten realitzar les accions següents:
 - Els botons al costat de cada registre de recurs ens permeten:
     - ![](images/edit_button.png) Editar un recurs.
 
->[!NOTE] El control de cerca no és un filtre, sinò que és una eina de cerca ràpida. El filtre típicament torna un conjunt de recursos, mentre que la cerca acostuma a tornar-ne un. Donat que no és un filtre, si exportem recursos a Excel, CSV ò PDF aquesta cerca s'ignora.
+>[!NOTE]El control de cerca no és un filtre, sinò que és una eina de cerca ràpida. El filtre típicament torna un conjunt de recursos, mentre que la cerca acostuma a tornar-ne un. Donat que no és un filtre, si exportem recursos a Excel, CSV ò PDF aquesta cerca s'ignora.
 
 <a name="afegir_recurs" />
 
