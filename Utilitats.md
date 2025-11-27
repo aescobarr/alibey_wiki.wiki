@@ -20,6 +20,7 @@ Aquesta és una de les utilitats primàries d'Ali-Bey; trobar a partir del nom d
 Escrivint un mínim de tres caràcters al camp «Cerca», l’aplicació retorna un desplegable amb tots els topònims que continguin els tres caràcters en qualsevol posició (principi, final o al mig). A mesura que s’afegeixen caràcters consecutius la llista desplegada es va restringint d’acord amb les noves condicions de filtre. Els topònims que poden tenir modalitat terrestre i aquàtica es presenten diferenciats. Quan es clica sobre un dels topònims del llistat la pantalla proporciona les dades de georeferenciació.
 
 Els resultats subministren la informació següent:
+
 - **Topònim:** Nom complet del topònim. 
 - **Coordenada Y centroide (Lat):** Coordenada Y del centroide calculat, en graus decimals.
 - **Coordenada X centroide (Lon):** Coordenada X del centroide calculat, en graus decimals.
@@ -67,6 +68,7 @@ El procés d'importació de topònims es resumeix en els següents passos:
 Per tal que considerem un fitxer com a vàlid, ha de complir el següent:
 
 Els formats acceptats són:
+
 - **EXCEL:** Fitxer excel de Microsoft.
 - **CSV:** El fitxer ha de ser un csv vàlid, amb el símbol ';' com a separador de columnes. Es considera que el fitxer té una primera fila amb els noms de columnes, de manera que la primera línia del fitxer no es processa mai. Per evitar problemes amb caràcters especials,el fitxer hauria de tenir codificació UTF-8.
 
@@ -74,6 +76,7 @@ Els formats acceptats són:
 >Al nom del fitxer només s’admeten lletres i números, en majúscules i minúscules, i subratllats "_". L’aplicació comprova que el nom sigui correcte. Això es deu a que el fitxer crida serveis web implicats, que presenten problemes amb caràcters especials.
 
 A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Les columnes obligatòries van precedides pel símbol ❌, les opcionals per ✅.
+
 - ❌**Nom**
     - Cadena amb el nom del topònim.
 - ❌**Tipus**
@@ -86,8 +89,10 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Le
     - El [país] és opcional. En aquest camp es pot indicar el nom de qualsevol país, que ha d'estar present al tesaure de Països. Si no, es deixa en blanc.
     - El [tipus_topònim] és obligatori. En aquest camp es pot indicar qualsevol valor del tesaure de tipus de topònims.
     - Finalment, cal indicar si el topònim és aquàtic o terrestre.
+
 >[!NOTE]
 >Aquesta estructura tant concreta **[nom] - [país] ([tipus_topònim]) (Aquàtic|Terrestre)** dels noms de topònim ens és extremadament útil per identificar per nom un topònim dins de la base de dades, sense necessitat de recòrrer a identificadors numèrics. El nom complet és únic per cada topònim, de manera que ens permet determinar exactament el topònim al que es refereix el nom indicat al fitxer de càrrega. Això permet controlar per exemple que un topònim no s'afegeixi més d'una vegada a la base de dades per accident.
+
 - ❌**Número de versió**
     - El número de versió del topònim actual. Ha de ser un nombre enter vàlid.
 - ❌**Qualificador de la versió**
@@ -114,12 +119,14 @@ A continuació es mostra el llistat de columnes que ha de contenir el fitxer. Le
     - Observacions del procés de georeferenciació. 
 
 Els errors o incidències en el fitxer d’importació poden ser diversos:
+
 - En general s'ha de vigilar que no hi hagi espais en blanc.
 - Noms de països o de nodes superiors erronis o encara inexistents; caldrà revisar-los o crear-los, segons convingui.
 - Valors inexistents en els tesaurus.
 - Nom de georeferenciador s'ha d’escriure de forma natural; p.ex. «Anna Díaz».
 
 Davant la duplicitat de topònims, l'informe d'errors indicarà que hi ha més d'un identificador a la base de dades per a un mateix topònim. Per resoldre aquests conflictes, la manera més idònia és:
+
 - Copiar el nom del topònim redundant.
 - Obrir el cercador de topònims en una pestanya addicional i fer-hi una cerca pel topònim conflictiu, suposem que es tracta de Formentera.
 - En el cas de Formentera, la cerca retorna:
@@ -149,6 +156,7 @@ Aquest error ens informa de que a la línia 2 del fitxer, a la columna del quali
 | *Èxit important topònims* |
 
 Aquesta vegada la importació ha funcionat correctament, i Ali-Bey ens torna un resum dels resultats de la importació:
+
 - **Sumari de resultats:** ens informa del número de topònims que s'han creat. A la taula hi ha una entrada de "Topònims que ja existien"; en aquest cas aquest nombre és zero però podria passar que un dels topònims que volem importar ja fos a la base de dades. Això no es considera un error, però s'informa de que ha passat.
 - **Topònims creats:** és un llistat dels topònims que s'han creat, juntament amb un enllaç al topònim acabat de crear dins Ali-Bey.
 - **Descarrega fitxer csv de resum:** és un link que ens permet descarregar un csv amb l'informe d'importació. Aquest fitxer té 3 columnes "Nom topònim", "Enllaç al topònim" i "Afegit o existent?". Les dues primeres columnes són les que ja tenim al llistat en pantalla, mentre que la darrera ens informa de si el topònim s'ha creat de nou o s'ha trobat que ja existia en el moment de la importació.
@@ -156,6 +164,7 @@ Aquesta vegada la importació ha funcionat correctament, i Ali-Bey ens torna un 
 ## Importació de topònims en format Darwin Core
 
 Aquesta eina funciona de manera molt similar a la importació de topònims "bàsica" amb dues diferències importants:
+
 - El format del fitxer és lleugerament diferent; l'eina importa un fitxer que està composat per columnes de l'estàndard Darwin Core
 - Mentre que la importació bàsica no permet importar geometria, la importació en format Darwin Core sí que ho permet.
 
@@ -182,6 +191,7 @@ A continuació es presenta una taula resum de les correspondències entre camps:
 ### Requeriments del fitxer
 
 La importació en format Darwin Core permet els formats següents:
+
 - **EXCEL:** Fitxer excel de Microsoft
 - **CSV:** El fitxer ha de ser un csv vàlid, amb el símbol ';' com a separador de columnes. Es considera que el fitxer té una primera fila amb els noms de columnes, de manera que la primera línia del fitxer no es processa mai. Per evitar problemes amb caràcters especials,el fitxer hauria de tenir codificació UTF-8.
 
@@ -226,6 +236,7 @@ El procés de càrrega és idèntic al cas d'importació de Topònims en format 
 ## Gràfiques
 
 En aquest apartat s'agrupen una sèrie de visualitzacions en format de gràfica de les dades d'Ali-Bey. Les visualitzacions disponibles són les següents:
+
 - **Número de topònims per georeferenciador:** gràfica de barres ordenada de més a menys, amb el nombre de topònims introduït a l'aplicatiu per cadascun dels usuaris.
 - **Número de topònims per tipus:** recompte de número de topònims per tipus de topònim, segons les categories del Tesaure de tipus de topònim.
 - **Número de topònims per aquàtic/terrestre:** distribució de número de topònims marcats com aquàtics o terrestres.
@@ -246,6 +257,7 @@ El menú d'utilitats té estructura de taula, i la interfície d'edició és una
 Si cliquem en qualsevol cel·la de la taula, podem escriure o modificar-ne els valors. Els canvis que fem sobre la taula no es fan efectius fins que no fem clic al botó "Desar taula". Addicionalment, podem afegir noves entrades a la taula, o eliminar entrades existents. 
 
 Hi ha vàries seccions que cal comentar:
+
 - **Idioma:** El menú d'utilitats està personalitzat per cadascun dels idiomes de l'aplicació; això vol dir que potencialment el menú en castellà pot ser diferent del menú en anglès o català. Aquesta etiqueta ens informa simplement de l'idioma en el que estem treballant actualment (i que podem canviar) des del selector de menú de l'idioma.
 - **Botonera de controls:** 
     - **Afegir fila:** Afegeix una fila en blanc a la taula, que es pot editar.
@@ -253,6 +265,7 @@ Hi ha vàries seccions que cal comentar:
     - **Desfer canvis:** Si cliquem aquest botó, tornarem la taula a l'estat en què estava el darrer cop que vam clicar "Desar taula". Tots els canvis que haguem fet però no haguem desat es perdran.
 
 Cadascuna de les files de la taula ténen les columnes següents:
+
 - **Ordre:** L'ordre de l'item a la taula. Això ens permet controlar l'ordre en què apareixen els items al menú, on apareixen ordenats per aquesta columna. Quan afegim una nova fila aquesta s'inicialitza automàticament al valor més alt d'ordre però aquest camp es pot editar.
 - **Separador?:** Aquest és un camp sí(✅)/no(❌); si cliquem a sobre el camp canviem l'estat. Si el camp val "sí", la fila és un separador. Això vol dir que s'ignoren totes les columnes i al menú es dibuixa un separador, una línia horitzontal. Aquests separadors permeten ordenar el menú en seccions.
 - **Text de l'item de menú:** El text que apareixerà al menú

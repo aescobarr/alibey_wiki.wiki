@@ -18,6 +18,7 @@ Tots els tesaures funcionen de manera molt similar. Usem el tesaure d'Autors de 
 | *Tesaure d'Autors de recursos* |
 
 Les seccions de la interfície són les següents:
+
 - **Descripció del tesaure:** cada tesaure conté una descripció general de la funció del tesaure. Aquesta descripció és editable.
     - **Afegir descripció:** aquest botó ens permet afegir una descripció textual al tesaure. El botó és visible si el tesaure no té descripció; si ja en té la podem editar
     - **Editar descripció:** podem modificar la descripció ja existent del tesaure.
@@ -38,6 +39,7 @@ Les seccions de la interfície són les següents:
 ## Llista de tesaures
 
 La llista completa de tesaures amb la seva descripció és la següent:
+
 - **Autors:** autors, personals o institucionals, dels recursos cartogràfics; la sintaxi és simple i ratifica la forma en què es presenti el nom de l’autor en el propi recurs cartogràfic.
 - **Organitzacions:** institucions a les quals pertanyen les persones que editen continguts d'Ali-Bey. Els topònims queden assignats a l’organització de pertinença de qui hagi afegit l’última versió.
 - **Països:** vocabulari inicialment importat per descriure topònims, però que admet modificacions amb les tres funcions d’editar.

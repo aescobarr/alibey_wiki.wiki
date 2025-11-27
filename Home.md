@@ -53,6 +53,7 @@ Algunes parts de l'aplicatiu són públiques, d'altres són privades i només s'
 | *Barra de navegació d'Ali-Bey* |
 
 La interfície de l'aplicatiu són una sèrie de pàgines Web interconnectades. El menú de navegació es troba a la part superior de totes les pàgines, i té la estructura següent:
+
 1. ✅ <b>Inici:</b> pàgina d'inici de l'eina. És l'element de menú més a l'esquerra, amb el nom de l'aplicatiu i número de versió actual. Mostra un mapa en el qual es poden visualitzar representacions en forma de capa cartogràfica de Topònims i Recursos de georeferenciació.
 1. ❌ <b>Topònims:</b> gestió de les dades de georeferenciació retrospectiva de topònims.
 1. ❌ <b>Recursos cartogràfics:</b> llistat de recursos útils per a activitats cartogràfiques del museu en l’àmbit de col·leccions, recerca, comunicació, etc.

@@ -13,6 +13,7 @@ La pestanya de Topònims està plenament orientada a la tasca principal de geore
 Per topònim es pot considerar el concepte estricte i també combinacions de text en relació a un topònim. Per exemple, “al cim del Puigmal” representa una combinació de text que restringeix de forma neta i interpretable sobre cartografia l’extensió del topònim Puigmal. Poder distingir entre assignar la georeferenciació d’una localitat a un cim o a tota la muntanya incidirà en l’afinació de les anàlisis de distribució geogràfica dels organismes associats a aquesta localitat de recol·lecció.
 
 Davant la gran casuística de localitats indicades amb textos referits a topònims, les prioritats per assignar-hi fitxa de georeferenciació a Georef són:
+
 - Referència explícita a la base de dades de col·leccions.
 - La interpretació geomètrica de la georeferenciació respecte el topònim resulti suficientment repetible en el seu càlcul.
 
@@ -28,7 +29,7 @@ Accedim a les funcionalitats de topònims a través del menú -> Topònims. Teni
 - **Llistat:** el llistat de topònims es composa d'un llistat tabular, a més d'un mapa que mostra la geometria associada a les darreres versions dels topònims.
 - **Afegir nou topònim:** Accés directe a donar d'alta un nou topònim a la base de dades.
 - **Arbre:** representació jeràrquica del llistat de topònims. 
-- **Llistat de filtres de topònims:** l'eina de llistat de topònims disposa d'un filtre que, alhora, es pot desar per a una posterior utilización. El llistat de filtres desats es pot consultar en aquesta secció.
+- **Llistat de filtres de topònims:** l'eina de llistat de topònims disposa d'un filtre que, alhora, es pot desar per a una posterior utilització. El llistat de filtres desats es pot consultar en aquesta secció.
 
 >[!NOTE]
 >Cada topònim present a la base de dades conté una referència al topònim que el conté ( per exemple, el municipi d'<i>Abadiño</i> està contingut dins de la província de <i>Bizkaia</i> ), de manera que això permet representar el llistat en forma d'arbre amb els contenidors als nivells superiors i els continguts als nivells inferiors i descendents.
@@ -154,6 +155,7 @@ Pot convenir desar les condicions d’una cerca de manera que les condicions d�
 En aquesta taula es mostra el llistat de topònims que compleixen les condicions de filtre actuals, o tots si no hi ha cap filtre aplicat. La taula està paginada, i cada pàgina mostra 25 registres. A sobre la taula tenim una etiqueta que ens informa sobre els topònims que estem mostrant a la taula, i el total de registres.
 
 Els controls de la taula ens permeten realitzar les accions següents:
+
 - ![](images/ca/add_site_ca.png) Ens permet afegir un nou topònim
 - ![](images/search_box.png) Ens permet fer una cerca ràpida sobre els topònims de la taula. 
 - ![](images/ca/table_site_pagination_ca.png) Controls de paginació de la taula. Ens permeten desplaçar-nos pels registres, saltar a pàgines arbitràries o avançar i retrocedir per les pàgines.
@@ -167,6 +169,7 @@ Els controls de la taula ens permeten realitzar les accions següents:
 ## Afegir nou topònim
 
 Clicant en aquest element de menú, podem donar d'alta un nou topònim al sistema. La fitxa del topònim està dividida en varis apartats:
+
 - Dades bàsiques: la informació descriptiva i d’autoria de la georeferenciació del topònim.
 - Versions: llistat de versions de georeferenciació del mateix topònim.
 - Dades versió: informació referida cadascuna de les versions.
@@ -175,6 +178,7 @@ Clicant en aquest element de menú, podem donar d'alta un nou topònim al sistem
 ### Dades bàsiques
 
 Conté dos botons essencials que es repeteixen al final de la pàgina:
+
 - Desar topònim: desar la nova fitxa o els canvis en una fitxa editada.
 - Tornar al llistat: retorna al llistat de topònims sense desar canvis o després de desar-los.
 
@@ -183,6 +187,7 @@ Conté dos botons essencials que es repeteixen al final de la pàgina:
 | *Dades bàsiques del topònim* |
 
 Els camps d'informació són els següents:
+
 - **Nom:** cadena de text amb el nom del topònim a la base de dades de col·leccions. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:locality](https://dwc.tdwg.org/terms/#dwc:locality) de l'estàndard Darwin Core.
 - **Tipus:** categoria administrativa o d’accident geogràfic del topònim segons un desplegable associat al tesaurus Tipus topònim d'Ali-Bey. Camp OBLIGAT.
 - **Aquàtic?:** marcar sí o no. Per aquàtic s’entén l’àrea d’aigua dolça (de suficient entitat) o salada que és contigua a un topònim terrestre; per exemple quan es parla d’un gran llac o del mar davant d’un municipi. No confondre amb una versió del topònim, ja que en realitat el topònim terrestre i l’aquàtic són espais geogràfics diferents.
@@ -190,6 +195,7 @@ Els camps d'informació són els següents:
 - **Topònim pare:** aquest camp actua d’organitzador de la presentació en Arbre dels topònims ja que crea els enllaços entre nodes i derivats. Indica el topònim que "conté" el topònim actual; per exemple per a un Municipi, en aquest control es seleccionaria la Comarca que conté aquest municipi. Camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:higherGeography](https://dwc.tdwg.org/terms/#dwc:higherGeography) de l'estàndard Darwin Core.
 
 El control de Topònim pare és una mica complex i requereix una mica d'informació addicional. Hi ha dues maneres possibles de seleccionar el topònim superior:
+
 - Navegar manualment per l'arbre de topònims i seleccionar el topònim clicant a la casella de selecció
 - El control incorpora una casella de cerca, que permet cercar per nom (no és sensible a majúscules, i pot buscar parts de noms). Quan escrivim una cadena de cerca, apareixerà un desplegable amb totes les possibles coincidències. Quan trobem el topònim que cerquem, si el seleccionem al desplegable quedarà automàticament al control.
 
@@ -214,11 +220,13 @@ Quan hem acabat d'afegir les dades bàsiques, ens apareix el formulari de versio
 Les versions poden obeïr a diverses raons. Una discriminació notable entre versions o categories d’un mateix topònim podria ser la referida a l’àmbit marí o terrestre, quan això és possible. Tanmateix aquesta divisió en realitat representa dos àmbits geogràfics diferents, per la qual cosa ja està previst que un sol qualificador (terrestre/aquàtic) sigui suficient per distingir les dues àrees d’un mateix topònim. Aquests dos àmbits es resolen a Ali-Bey mitjançant dues fitxes separades.
 
 Per a una mateixa fitxa de topònim, l’existència de versions pot respondre a:
+
 - A una **diversitat de recursos cartogràfics** externs emprats per estimar la georeferenciació d’un mateix topònim o perquè s’ha calculat segons les eines disponibles en cada moment i per tant s’obtenen versions millorades.
 - **Variacions històriques** en la superfície assignada al topònim habitualment per raons polítiques i administratives o bèl·liques.
 - **Consideracions particulars** pròpies de localitats difuses que s’hagin descrit per part de més d’un autor i que suposin extensions entitats cartogràfiques amb diferències relatives.
 
 Els camps d'informació de la versió són els següents:
+
 - **Número versió:** identificador numèric de la versió que s’assigna manualment de forma que s’espera que sigui correlativa, començant pel número 1. El codi de la versió té valor per a la gestió de la base de dades de topònims georeferenciats. Camp OBLIGAT.
 - **Qualificador versió:** una informació idònia per destacar les versions preferents per la seva qualitat i/o segons la variació històrica de l’extensió del topònim; s’informa d’acord amb un desplegable associat al tesaure Qualificadors de versió d'Ali-Bey.
 - **Versió capturada del recurs:** cal seleccionar un dels recursos documentats a Ali-Bey ( Recursos cartogràfics ); per informar la fitxa n’hi ha prou en escriure al caixetí al menys tres caràcters del nom del recurs per aconseguir el desplegament dels recursos que contenen els caràcters introduïts i seleccionar el que s’escau. Aquest camp es correspon amb el camp [dwc:georeferenceSources](https://dwc.tdwg.org/terms/#dwc:georeferenceSources) de l'estàndard Darwin Core.
@@ -227,6 +235,7 @@ Els camps d'informació de la versió són els següents:
 - **Data:** La data en què s'ha estimat la versió de georeferenciació. Aquest és un control de calendari, que per defecte subministra la data actual. La data és en format DD/MM/YYYY, on per exemple 10/07/2025 es correspon al 10 de Juliol de 2025. Es pot fer servir el control de calendari, o bé escriure directament la data en aquest format a la casella. Aquest és un camp OBLIGAT. Aquest camp es correspon amb el camp [dwc:georeferencedDate](https://dwc.tdwg.org/terms/#dwc:georeferencedDate) de l'estàndard Darwin Core.
 
 Els camps llistats a continuació són els camps que temàticament fan referència a les dades de georeferenciació:
+
 - **Coordenada X original:** valor de la coordenada del topònim a l’eix de les X (abscisses) segons el recurs emprat; dependrà del sistema de referència del propi recurs. La notació decimal serà l’europea, amb la coma «,» (p.e. 1,12345), amb independència que s’introdueixin les dades amb punt o coma decimal.
 - **Coordenada Y original:** valor de la coordenada del topònim a l’eix de les Y (ordenades) segons el recurs emprat; dependrà del sistema de referència del propi recurs. La notació decimal serà la coma «,» (p.e.: 41,12345), amb independència que s’introdueixin les dades amb punt o coma decimal.
 - **Coordenada X centroide:** Coordenada Y centroide i Incertesa coordenades: Aquests tres camps es mostren desactivats per què es calculen directament a partir de la geometria que s'introdueixi al control de mapa (veure més endavant). Les coordenades X i Y es donaran respectivament en Longitud i Latitud en graus decimals, mentre que la incertesa es representa en metres. Aquests camps X, Y i incertesa es corresponen respectivament amb els camps [dwc:decimalLongitude](https://dwc.tdwg.org/terms/#dwc:decimalLongitude), [dwc:decimalLatitude](https://dwc.tdwg.org/terms/#dwc:decimalLatitude) i [dwc:coordinateUncertaintyInMeters](https://dwc.tdwg.org/terms/#dwc:coordinateUncertaintyInMeters) de l'estàndard Darwin Core.
@@ -245,11 +254,13 @@ El mapa mostra la cartografia de la versió del topònim. En vermell es mostra u
 | *Control de mapes de versions de topònims* |
 
 El camp de mapa permet afegir informació geomètrica a la versió, i aquesta informació s'usa per calcular els camps:
+
 - Coordenada Y centroide (lat), expressada en graus decimals.
 - Coordenada X centroide (long), expressada en graus decimals.
 - Incertesa de coordenades, expressada en metres.
 
 Hi ha 2 vies possibles per incorporar aquesta informació:
+
 - Digitalització manual al mapa de la informació geogràfica, usant els controls de digitalització.
 - Importació de la geometria en format shapefile i sistema de referència EPSG:4326.
 
@@ -281,6 +292,7 @@ La digitalització manual de línies i polígons és aproximada, però Ali-Bey p
     - O també podem usar la roda del mouse si està disponible.
 
 Un cop estem situats a la zona desitjada, ens interessa tenir referències al mapa que ens ajudin a delimitar el topònim de la manera més acurada possible. Per aquest propòsit, podem usar el control de capes ![](images/map_layer_control.png). Les capes de referència disponibles són:
+
 - **Open Street Map:** És una capa de carrers, amb certa informació topogràfica.
 - **ESRI Maps World:** Ortofotos d'ESRI Maps. Té prou resolució com per aïllar elements de manera visual sobre el terreny.
 - **ESRI Maps Topographic:** Capa topogràfica d'ESRI Maps.
@@ -325,6 +337,7 @@ En el moment en que fem "Save", es modificarà la geometria, però també es rec
 #### Importació de shapefiles
 
 La importació de shapefiles és més simple, i permet la importació de geometries externes, com podrien ser uns límits administratius. Per importar un shapefile cal tenir els requisits següents:
+
 - Fitxer shapefile amb geometria vàlida, en el sistema de referència EPSG:4326.
 - Un shapefile està constituit per varis fitxers. Cal crear un fitxer zip amb tots els fitxers del shapefile. El fitxer zip no pot contenir subcarpetes; és un fitxer d'un sol nivell de fondària amb tots els fitxers del shapefile original a l'arrel
 
@@ -338,10 +351,12 @@ Per importar, només cal clicar el botó ![](images/import_shapefile_site_ca.png
 Quan s'afegeix geometria a una versió, es calcula un centre un i un radi d'incertesa. El mètode de càlcul del centre ha patit una evolució al llarg del desenvolupament d'Ali_Bey. L'algorisme original usava el mètode de Punt-Radi, en el qual el punt es considerava el [centroide](https://ca.wikipedia.org/wiki/Baricentre) de la geometria, i el radi es determinava a partir del vèrtex sobre la geometria més allunyat del centroide.
 
 Aquest mètode té dos problemes:
+
 - En cas de geometries convexes (per exemple un polígon amb forma aproximada de lletra "c") el centroide cau fora de la geometria. Aquesta situació no és massa apropiada per al tractament de topònims.
 - En alguns casos, la distància entre el centroide i el vèrtex més allunyat té certa tendència a sobreestimar l'error. 
 
 Per solventar aquests problemes, es va proposar un nou algorisme per calcular la incertesa de coordenades. L'algorisme funciona de la manera següent:
+
 - Es calcula el centroide de la geometria original, en projecció EPSG:4326
 - La geometria es transforma a una projecció [Azimutal Equidistant](https://ca.wikipedia.org/wiki/Projecci%C3%B3_azimutal_equidistant), amb el centre de la nova projecció al centroide calculat al pas anterior. Aquesta transformació és necessària per calcular sense distorsions el cercle mínim que conté la geometria.
 - Es calcula el centre mínim. El punt central d'aquest cercle mínim es considera el centroide; aquest centroide pot caure a dins o a fora de la geometria

@@ -79,6 +79,7 @@ Els controls de la taula ens permeten realitzar les accions següents:
 ## Afegir nou recurs
 
 Si fem clic en aquest control, podem donar d'alta un nou recurs de georeferenciació. La fitxa del recurs està dividida en vàries seccions:
+
 - **Capçalera:** per desar canvis i tornar al llistat (igual que al peu de la fitxa).
 - **Dades bàsiques:** la informació descriptiva i d’autoria del recurs.
 - **Mapa:** visualització dels topònims (o versions de topònims) que s’han documentat a Ali-Bey en base al recurs que es descriu a la fitxa.
@@ -97,6 +98,7 @@ Conté dos botons, que estan replicats al final de la pàgina per millorar-ne l'
 ### Dades bàsiques
 
 Els camps d'informació de les dades bàsiques són els següents:
+
 - **Nom:** indicació literal de com es coneix el recurs en la seva forma més completa i oficial. Camp OBLIGAT.
 - **Acrònim:** text normalment en majúscules de l’acrònim si consta en el propi recurs o si es coneix el seu ús en publicacions reconegudes.
 - **Tipus de contingut:** es selecciona una categoria del tesaurus desplegable. Aquest camp informa sobre el tipus de recurs (p.ex: un atles, o una guia de carrers)
@@ -121,6 +123,7 @@ Cadascun dels elements de la llista és un enllaç al topònim corresponent. Aqu
 ### Toponímia
 
 Conté els camps:
+
 - **Camp identificador de toponímia:** és el camp d’informació (nom del camp en el recurs) que conté la informació toponímica orientada a la georeferenciació de topònims; aquesta dada serveix per facilitar la traçabilitat del càlcul de georeferenciació.
 - **Fitxer gràfic de base:** indica els límits de la base gràfica que permeten obtenir les coordenades en recursos digitals; és un camp d’ús poc freqüent.
 
@@ -129,6 +132,7 @@ Conté els camps:
 Aquest apartat reuneix la informació indispensable per garantir la coherència de dades entre diverses fonts (recursos) d’informació.
 
 Dos camps de dades:
+
 - **Sistema de referència:** datum i projecció seleccionats a partir d’un desplegable; el web [Georepository](https://epsg.org/home.html) proporciona informació de tots els sistemes de referència.
 - **Unitats:** les unitats se seleccionen també des d’un desplegable que comunica amb un tesaurus controlat pel mateix Ali-Bey.
 
@@ -149,6 +153,7 @@ Les dades afegides es desaran i quedaran associades al recurs en el moment en qu
 ### Fonts
 
 Els camps d'aquesta secció són:
+
 - **Tipus de suport:** les característiques del recurs seleccionades a partir d’un desplegable que comunica amb un tesaurus controlat pel mateix Ali-Bey.
 - **URL o directori:** en recursos electrònics s’indica l’adreça d’Internet o el path a un directori intern on es troba el recurs; un botó (Anar-hi)permet accedir directament al recurs.
 - **Altres webs:** ocasionalment el recurs web pot presentar una adreça específica d’actualitzacions que es fixaria en aquest camp o altres adreces web complementàries; l’accés directe es resol com en el camp anterior.
@@ -157,6 +162,7 @@ Els camps d'aquesta secció són:
 ### Comentaris
 
 Un espai de notes estructurat en diversos àmbits:
+
 - **Informació:** descripció de caràcter general sobre aspectes a considerar del recurs que no s’han integrat en altres apartats de la fitxa; per exemple: nombre de topònims, ritme d’actualització, idiomes, etc.
 - **Consulta:** consells per a una consulta òptima/eficient del recurs; per exemple indicar una preconfiguració de la pàgina web del recurs web segons el tipus de dada a recuperar, índexs disponibles, etc.
 - **Qualitat:** el sentit d’aquest camp de notes és facilitar la idoneïtat o interès del recurs quan per a un mateix territori es disposa de més d’un recurs cartogràfic.
@@ -173,6 +179,7 @@ Aquesta secció permet gestionar els filtres desats per cercar recursos.
 | *Llistat de filtres de recursos de georeferenciació* |
 
 La taula és un control paginat, que mostra fins a 25 registres per pàgina. Aquesta taula permet:
+
 - Ordenar els resultats per nom de filtre.
 - Cercar filtres per nom amb la icona de lupa.
 
@@ -189,15 +196,18 @@ Amb un sentit semblant al d’associar capes WMS externes a l’inventari de rec
 | *Interfície de càrrega de capes WMS* |
 
 Recomanacions respecte el fitxer a pujar:
+
 - Les capes han d’estar en la projecció EPSG:4326 (WGS84). L’aplicació avisa de la incongruència abans de la càrrega efectiva final, però no al principi del procés de pujar l’arxiu.
 - Es recomana que el nom del fitxer (Nom de la capa) a carregar resulti tant planer com sigui possible. Cal evitar espais, accents i caràcters especials.
 - Si bé no hi ha cap limitació de mida del fitxer, es recomana precaució. De l'ordre de desenes o centenars de Megabytes (una mica menys d'un Gb) funciona correctament. Mides més grans de fitxer poden causar problemes de capacitat del servidor.
 
 Per afegir una capa cal:
+
 - Donar un títol a la capa al caixetí de Títol de la capa. Cal tenir en compte que el mode de filtrar entre capes serà a partir del nom de la mateixa.
 - Fer clic al botó Fitxer zip o tiff. Aquest control admet dues entrades possibles:
     - Els fitxers d’un mapa shapefile comprimits en un zip.
     - Un fitxer ràster de tipus TIFF.
+
 En el moment de seleccionar el fitxer es clica el botó Crear capa WMS i l'aplicació el pujarà al servidor. Aquest procés pot requerir un cert temps en funció de la velocitat de la nostra connexió (p.e. 15 minuts per pujar un arxiu de 250MB). Apareixerà un indicador d'activitat al costat del control. Quan el fitxer hagi acabat de pujar, si tot ha anat bé, al costat del botó apareixerà una entrada amb el nom del fitxer i la mida. Finalment en quedarà constància a la taula.
 Aquest procés és similar al seguit quan afegim una capa WMS externa a un recurs; la diferència és que prèviament es crea una capa WMS al servidor local, a partir del shapefile o Tiff adjuntat. Aquesta capa WMS s'associa a un recurs cartogràfic especial d'Ali-Bey anomenat "Servidor local geoserver de GeoRef". Aquest recurs cartogràfic es pot editar com la resta de recursos i totes les capes pròpies WMS que es creïn per aquesta via s’hi s'associaran. El recurs addicional serveix per vincular-hi capes que no estan disponibles a través de serveis WMS convencionals i que siguin d’ús freqüent al Museu.
 

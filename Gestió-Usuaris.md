@@ -11,6 +11,7 @@ Un cop ens hem identificat a Ali-Bey amb el nostre usuari i password, tindrem ac
 ## Gestió del propi usuari
 
 Si un usuari no és administrador, únicament té accés a dues tasques relacionades amb la gestió d'usuaris:
+
 - **Canviar dades del seu perfil:** se li permet modificar a l'usuari el seu nom, cognom, correu-e, etc.
 - **Canviar la clau de pas:** se li permet modificar a l'usuari la seva clau de pas
 
@@ -23,6 +24,7 @@ S'accedeix al menú de gestió a través de l'item de menú "Benvingut, [nom usu
 ### Canviar dades del perfil
 
 Un usuari pot canviar qualsevol dels següents camps d'informació:
+
 - Nom
 - Cognom
 - Correu electrònic
@@ -46,6 +48,7 @@ El formulari de canvi de password permet modificar el password actual. És un fo
 ## Gestió altres usuaris (administració)
 
 Els usuaris administradors tenen accés a tot el que pot fer un usuari no administrador, però a més ténen accés a la interfície de gestió d'usuaris. Des d'aquesta poden fer el següent:
+
 - Donar d'alta usuaris nous.
 - Modificar les dades d'usuaris.
 - Esborrar usuaris.
