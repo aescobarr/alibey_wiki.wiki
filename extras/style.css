@@ -1,0 +1,44 @@
+/* Constrain all images to page width */
+img {
+    max-width: 100%;
+    max-height: 90vh;
+    /*margin: auto;*/
+    height: auto;
+    width: auto;
+    display: block;
+    page-break-inside: avoid;
+}
+
+/* Set reasonable page margins */
+@page {
+    margin: 2cm;
+}
+
+/* Prevent content overflow */
+body {
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Handle code blocks too */
+pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+ul, ol {
+    display: block;
+    margin: 1em 0;
+    padding-left: 2em;
+}
+
+li {
+    display: list-item;
+    margin: 0.5em 0;
+}
+
+/* Ensure nested lists work correctly */
+ul ul, ol ul, ul ol, ol ol {
+    margin: 0.5em 0;
+}
