@@ -341,7 +341,7 @@ La importació de shapefiles és més simple, i permet la importació de geometr
 - Fitxer shapefile amb geometria vàlida, en el sistema de referència EPSG:4326.
 - Un shapefile està constituit per varis fitxers. Cal crear un fitxer zip amb tots els fitxers del shapefile. El fitxer zip no pot contenir subcarpetes; és un fitxer d'un sol nivell de fondària amb tots els fitxers del shapefile original a l'arrel
 
-Per importar, només cal clicar el botó ![](images/import_shapefile_site_ca.png). Ens apareixerà un explorador de fitxers; en el qual seleccionem el fitxer zip amb el shapefile. Si tot va bé, s'importarà la geometria i es calcularà el centroide i incertesa.
+Per importar, només cal clicar el botó ![](images/ca/import_shapefile_site_ca.png). Ens apareixerà un explorador de fitxers; en el qual seleccionem el fitxer zip amb el shapefile. Si tot va bé, s'importarà la geometria i es calcularà el centroide i incertesa.
 
 >[!NOTE]
 >Si és necessari, es pot modificar una geometria importada tal com s'ha descrit a l'apartat anterior.

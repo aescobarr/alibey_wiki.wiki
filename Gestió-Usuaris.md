@@ -66,7 +66,7 @@ Aquesta taula funciona com qualsevol altra taula d'Ali-Bey: cada registre de la 
 
 - ![](images/ca/add_site_ca.png) Afegir nou usuari.
 - ![](images/delete_button.png) Esborrar usuari: aquest és un esborrat autèntic. Si usem aquesta acció, s'elimina l'usuari i es fa un esborrat en cascada de tots els topònims i recursos que l'usuari ha entrat a Ali-Bey. Tal com s'informa a la pantalla de gestió, és una opció que hauria d'usar-se amb molta precaució i en general si volem que un usuari deixi de tenir accés a l'aplicació és millor desactivar-lo.
-- ![](images/edit_button) Editar usuari: ens permet modificar les dades de l'usuari i els seus permisos (veure permisos, més endavant).
+- ![](images/edit_button.png) Editar usuari: ens permet modificar les dades de l'usuari i els seus permisos (veure permisos, més endavant).
 - ![](images/change_password_button.png) Modificar password: ens permet modificar el password d'un altre usuari.
 - ![](images/lock_user_button.png) Desactivar/Activar usuari: ens permet desactivar o tornar a activar un usuari.
 
